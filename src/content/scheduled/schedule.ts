@@ -20,7 +20,7 @@ export function releaseDate(index: number): string {
  * after this date goes live. Guides already live stay live. Set to null to resume the Monday/Wednesday schedule.
  * Resumed by the owner on 30 Nov 2026: the Monday/Wednesday schedule runs again (next guide 30 Nov, then two a week).
  */
-export const PAUSED_AFTER: string | null = null;
+export const PAUSED_AFTER = null as string | null;
 
 /** The last release day the site may show: today, or the pause date when the queue is paused. */
 export const releaseCutoff = (): string => (PAUSED_AFTER && PAUSED_AFTER < today() ? PAUSED_AFTER : today());
