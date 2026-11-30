@@ -144,10 +144,12 @@ test("release logic: nothing is live before its date, and the list is the schedu
   assert.equal(SCHEDULED[0].published, FIRST_RELEASE);
 });
 
-test("queue pause (28 Nov 2026): no scheduled guide after the pause date is released, guides already live stay", () => {
-  assert.equal(PAUSED_AFTER, "2026-11-28");
-  assert.ok(releaseCutoff() <= PAUSED_AFTER);
-  const live = SCHEDULED.filter((g) => g.published <= releaseCutoff());
-  assert.ok(live.every((g) => g.published <= PAUSED_AFTER));
-  assert.ok(live.some((g) => g.published === FIRST_RELEASE), "the guides already released stay live");
+test("queue pause (28 Nov 2026, resumed 30 Nov): when paused nothing after the pause date goes live; when not, today decides", () => {
+  if (PAUSED_AFTER) {
+    assert.ok(releaseCutoff() <= PAUSED_AFTER);
+    assert.ok(SCHEDULED.filter((g) => g.published <= releaseCutoff()).every((g) => g.published <= PAUSED_AFTER));
+  } else {
+    assert.equal(releaseCutoff(), new Date().toISOString().slice(0, 10));
+  }
+  assert.ok(SCHEDULED.some((g) => g.published === FIRST_RELEASE && g.published <= releaseCutoff()), "the guides already released stay live");
 });

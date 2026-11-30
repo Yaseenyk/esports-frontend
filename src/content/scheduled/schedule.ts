@@ -18,8 +18,9 @@ export function releaseDate(index: number): string {
  * Queue pause (owner, 28 Nov 2026). Google November 2026 core update (10-24 Nov) dropped this site and the other new
  * subdomains from search; a timer adding templated guides is the likeliest negative signal, so no scheduled guide released
  * after this date goes live. Guides already live stay live. Set to null to resume the Monday/Wednesday schedule.
+ * Resumed by the owner on 30 Nov 2026: the Monday/Wednesday schedule runs again (next guide 30 Nov, then two a week).
  */
-export const PAUSED_AFTER: string | null = "2026-11-28";
+export const PAUSED_AFTER: string | null = null;
 
 /** The last release day the site may show: today, or the pause date when the queue is paused. */
 export const releaseCutoff = (): string => (PAUSED_AFTER && PAUSED_AFTER < today() ? PAUSED_AFTER : today());
