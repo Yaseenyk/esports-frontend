@@ -59,3 +59,5 @@ export const reportSlot = (id: string, reason: string, note: string) => v3Post<{
 
 /** The caller's team pages (a captain posts and requests for a team page they own). */
 export const fetchMyTeams = (): Promise<V3Result<{ id: string; name: string }[]>> => attempt(async () => (await profiles.list()).map((p) => ({ id: p.id, name: p.name })));
+/** A new team page with just a name, so a captain without one can post a scrim at once. It starts private (unpublished). */
+export const createMyTeam = (name: string): Promise<V3Result<{ id: string; name: string }>> => attempt(async () => { const p = await profiles.create({ name }); return { id: p.id, name: p.name }; });

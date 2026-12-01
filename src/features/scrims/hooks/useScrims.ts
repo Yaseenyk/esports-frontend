@@ -6,7 +6,7 @@ import { explainFailure, type V3Failure, type V3Result } from "@/features/shared
 import { useResource } from "@/features/shared/hooks/useResource";
 import { EMPTY_FILTERS, SCRIM_WORDS, type BoardFilters, type Slot } from "@/features/scrims/domain";
 import {
-  blockPoster, blockRequester, cancelSlot, createSlot, fetchBlocks, fetchBoard, fetchIncoming, fetchMySlots, fetchMyTeams, fetchSent, reportSlot, requestSlot, respondTo, unblock, withdrawRequest,
+  blockPoster, blockRequester, cancelSlot, createMyTeam, createSlot, fetchBlocks, fetchBoard, fetchIncoming, fetchMySlots, fetchMyTeams, fetchSent, reportSlot, requestSlot, respondTo, unblock, withdrawRequest,
 } from "@/features/scrims/services/scrims.api";
 import { toUtcIso, todayIst, type Zone } from "@/features/scrims/time";
 import { BOARD_KEYS as KEYS, EMPTY_FORM, boardSearch, parseBoardFilters, prefillFromSearch, validateSlotForm, type SlotForm } from "@/features/scrims/filters";
@@ -77,7 +77,12 @@ export function useMyTeams(enabled: boolean) {
 
 export function useNewScrim() {
   const session = useSession();
-  const teams = useMyTeams(!!session);
+  const loaded = useMyTeams(!!session);
+  // a team page made right here, before the list reloads (2 Dec 2026: posting was blocked for captains without one)
+  const [made, setMade] = useState<{ id: string; name: string }[]>([]);
+  const teams = [...made, ...loaded.filter((t) => !made.some((m) => m.id === t.id))];
+  const [teamBusy, setTeamBusy] = useState(false);
+  const [teamError, setTeamError] = useState("");
   const [form, setForm] = useState<SlotForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof SlotForm, string>>>({});
   const [busy, setBusy] = useState(false);
@@ -95,7 +100,17 @@ export function useNewScrim() {
     if (r.ok && r.data) setCreatedId(r.data.id);
     else if (!r.ok) setServerError(scrimError(r.failure));
   };
-  return { session, teams, form, set, errors, busy, serverError, createdId, submit, minDay: todayIst() };
+  const createTeam = async (name: string): Promise<boolean> => {
+    const n = name.trim();
+    if (n.length < 2 || n.length > 60) { setTeamError("A team name is 2 to 60 characters."); return false; }
+    setTeamBusy(true); setTeamError("");
+    const r = await createMyTeam(n);
+    setTeamBusy(false);
+    if (r.ok && r.data) { const t = r.data; setMade((m) => [t, ...m]); setForm((f) => ({ ...f, teamProfileId: t.id })); setErrors((e) => ({ ...e, teamProfileId: undefined })); return true; }
+    if (!r.ok) setTeamError(scrimError(r.failure));
+    return false;
+  };
+  return { session, teams, form, set, errors, busy, serverError, createdId, submit, minDay: todayIst(), createTeam, teamBusy, teamError };
 }
 
 /** Ask to join one slot. */

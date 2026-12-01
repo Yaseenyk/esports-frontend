@@ -161,6 +161,8 @@ export function ScrimBoardScreen() {
 /** /scrims/new/: post a slot. Time is typed in India time by default (stored in UTC). */
 export function NewScrimScreen() {
   const f = useNewScrim();
+  const [teamName, setTeamName] = useState("");
+  const [addTeam, setAddTeam] = useState(false);
   const adult = useAdult(!!f.session);
   const { form, set, errors } = f;
   if (f.createdId) {
@@ -175,8 +177,20 @@ export function NewScrimScreen() {
       <h1 className={h1}>Post a scrim</h1>
       {adult.unavailable ? <NotAvailable what="The scrim finder" /> : !f.session ? <SignInPrompt what="Sign in to post a scrim. You also need to confirm you are 18 or older." next="/scrims/new/" /> : adult.known && !adult.adult ? <AdultGate busy={adult.busy} error={adult.error} onConfirm={adult.confirm} /> : (
         <form onSubmit={(e) => { e.preventDefault(); void f.submit(); }} className={`${box} space-y-5`} noValidate>
-          {f.teams.length === 0 && <p className="text-sm text-zinc-300">You need a team page to post. Create one from one of your events (Team pages) first.</p>}
-          <SelectInput id="ns-team" label="Your team" value={form.teamProfileId} onChange={(v) => set("teamProfileId", v)} blank="Choose your team page" options={f.teams.map((t) => ({ value: t.id, label: t.name }))} error={errors.teamProfileId} help="Only its name is shown on the board." />
+          {f.teams.length === 0 || addTeam ? (
+            <div className="space-y-2">
+              <TextInput id="ns-new-team" label="Your team name" value={teamName} onChange={setTeamName} maxLength={60} error={f.teamError || (f.teams.length === 0 ? errors.teamProfileId : undefined)} help="This makes your team page (private until you publish it). Only the name is shown on the board." />
+              <div className="flex flex-wrap gap-2">
+                <button type="button" disabled={f.teamBusy} onClick={async () => { if (await f.createTeam(teamName)) setAddTeam(false); }} className={btnSecondary}>{f.teamBusy ? "Creating" : "Create team"}</button>
+                {f.teams.length > 0 && <button type="button" onClick={() => setAddTeam(false)} className={btnSecondary}>Cancel</button>}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              <SelectInput id="ns-team" label="Your team" value={form.teamProfileId} onChange={(v) => set("teamProfileId", v)} blank="Choose your team page" options={f.teams.map((t) => ({ value: t.id, label: t.name }))} error={errors.teamProfileId} help="Only its name is shown on the board." />
+              <button type="button" onClick={() => { setTeamName(""); setAddTeam(true); }} className={link}>+ New team</button>
+            </div>
+          )}
           <SelectInput id="ns-game" label="Game" value={form.game} onChange={(v) => set("game", v)} options={GAMES} blank="Choose a game" error={errors.game} />
           <div className="grid gap-4 sm:grid-cols-3">
             <Field id="ns-day" label="Date" error={errors.day}>
