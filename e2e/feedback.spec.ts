@@ -454,6 +454,8 @@ for (const size of [{ width: 390, height: 844 }, { width: 412, height: 915 }]) {
     await expect(nav).toBeVisible();
     for (const y of [0, 400, 100000]) {
       await page.evaluate((top) => window.scrollTo(0, top), y);
+      // since 2 Dec 2026 the bubble steps aside while the page scrolls down on a phone: hidden cannot overlap
+      if (!(await bubble(page).isVisible())) continue;
       const n = await nav.boundingBox(); const b = await bubble(page).boundingBox();
       if (!n || !b || n.y + n.height < 0 || n.y > size.height) continue;
       const overlap = !(b.x + b.width <= n.x || b.x >= n.x + n.width || b.y + b.height <= n.y || b.y >= n.y + n.height);
@@ -461,6 +463,17 @@ for (const size of [{ width: 390, height: 844 }, { width: 412, height: 915 }]) {
     }
   });
 }
+
+test("phones: the bubble steps aside while the page scrolls down and comes back on scroll up", async ({ page }) => {
+  await mockFeedback(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/about/");
+  await expect(bubble(page)).toBeVisible({ timeout: 20_000 });
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(bubble(page)).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect(bubble(page)).toBeVisible();
+});
 
 test("print: the widget does not print", async ({ page }) => {
   await mockFeedback(page);
