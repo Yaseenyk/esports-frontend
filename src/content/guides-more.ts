@@ -544,7 +544,7 @@ export const MORE_GUIDES: Guide[] = [
         { t: "p", x: "The [gate check-in guide](/guides/event-gate-checkin/) covers how many doors and volunteers you need and what to do when something goes wrong." },
       ] },
       { h2: "QR attendance or a Google Form?", blocks: [
-        { t: "table", head: ["", "QR pass at the gate", "Google Form or paper list"], rows: [
+        { t: "table", head: ["What you compare", "QR pass at the gate", "Google Form or paper list"], rows: [
           ["Speed at the door", "A scan per person", "Typing or ticking a name"],
           ["Copies and fakes", "Signed codes detect copies and edits", "Nothing stops someone entering another person's name"],
           ["No signal", "Works with an offline pack", "A form needs internet; paper does not"],

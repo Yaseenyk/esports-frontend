@@ -54,6 +54,7 @@ export default function RegisterPage() {
     <div className="mx-auto max-w-xl">
       <LangSwitch className="mb-4 justify-end" />
       <Waiting loading={loading} apiKey="/public/registration" label="Loading the registration form"><div className="space-y-3"><Sk className="!h-8" w="70%" /><SkLines n={2} /><Sk className="!h-11" /><Sk className="!h-11" i={1} /></div></Waiting>
+      {!info && !loading && <h1 className="mb-3 font-display text-2xl font-bold text-white">Team registration</h1>}
       {errText && !done && <p ref={errBox} tabIndex={-1} role="alert" className="mb-4 rounded-xl border border-red-400/40 bg-[#0a0b0d] p-4 text-red-100">{errText}</p>}
       {done ? (
         <div role="status" className="space-y-2 rounded-2xl border border-emerald-400/40 bg-[#0a0b0d] p-5 text-center"><p className="font-display text-xl font-bold text-white">{t("reg_done_title")}</p><p className="text-sm text-emerald-100">{t("reg_done_body")}</p></div>

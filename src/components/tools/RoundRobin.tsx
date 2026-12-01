@@ -114,7 +114,7 @@ export default function RoundRobin({ path = TOOL_PATHS["round-robin"] }: { /** T
         status={ready && rows.length ? (finished ? `Winner: ${rows[0]!.team}` : scored > 0 ? `Leading: ${rows[0]!.team}` : undefined) : undefined}
         actions={ready ? <button type="button" className="btn-ghost !min-h-11 px-3 text-sm" onClick={() => csv("table")}>Download table (CSV)</button> : undefined}>
         {!ready ? <p className="rounded-xl border border-dashed border-white/15 p-6 text-center text-zinc-300">No table yet. It appears once you have two teams.</p> : (
-          <section aria-label="League table" aria-live="polite" className="space-y-3">
+          <section aria-label="League table and results" aria-live="polite" className="space-y-3">
             {scored === 0 && <p className="text-sm text-zinc-300">No scores yet, so every team is on 0 points. Enter a score in step 3 to see it move.</p>}
             <div role="region" aria-label="League table" tabIndex={0} className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-cyan">
               <table className="w-full min-w-[32rem] border-collapse text-left text-sm">

@@ -126,8 +126,8 @@ export default function PointsTable({ preset, lang = "en", path = TOOL_PATHS["po
                     <fieldset key={mi} className="min-w-0 rounded-lg border border-white/[0.1] p-2">
                       <legend className="px-1 text-xs font-medium text-zinc-300">{c.match(mi + 1)}</legend>
                       <div className="flex gap-2">
-                        <label className="block min-w-0 flex-1 text-[11px] text-zinc-300">{c.place}<input data-pulse-label="placement" aria-label={c.cellPlace(t.name || c.teamN(ti + 1), mi + 1)} className="field !min-h-11 mt-0.5 !px-2 text-center" inputMode="numeric" value={shown(`${ti}:${mi}:placement`, m.placement, true)} onChange={(e) => setCell(ti, mi, "placement", e.target.value)} /></label>
-                        <label className="block min-w-0 flex-1 text-[11px] text-zinc-300">{c.kills}<input data-pulse-label="kills" aria-label={c.cellKills(t.name || c.teamN(ti + 1), mi + 1)} className="field !min-h-11 mt-0.5 !px-2 text-center" inputMode="numeric" value={shown(`${ti}:${mi}:kills`, m.kills, true)} onChange={(e) => setCell(ti, mi, "kills", e.target.value)} /></label>
+                        <label className="block min-w-0 flex-1 text-xs text-zinc-300">{c.place}<input data-pulse-label="placement" aria-label={c.cellPlace(t.name || c.teamN(ti + 1), mi + 1)} className="field !min-h-11 mt-0.5 !px-2 text-center" inputMode="numeric" value={shown(`${ti}:${mi}:placement`, m.placement, true)} onChange={(e) => setCell(ti, mi, "placement", e.target.value)} /></label>
+                        <label className="block min-w-0 flex-1 text-xs text-zinc-300">{c.kills}<input data-pulse-label="kills" aria-label={c.cellKills(t.name || c.teamN(ti + 1), mi + 1)} className="field !min-h-11 mt-0.5 !px-2 text-center" inputMode="numeric" value={shown(`${ti}:${mi}:kills`, m.kills, true)} onChange={(e) => setCell(ti, mi, "kills", e.target.value)} /></label>
                       </div>
                     </fieldset>
                   ))}

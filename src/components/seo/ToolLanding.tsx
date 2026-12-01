@@ -5,6 +5,7 @@ import { Inline } from "@/components/seo/Prose";
 import ScrollTable from "@/components/seo/ScrollTable";
 import { LISTED_GUIDES as GUIDES } from "@/content/guides";
 import { SITE_URL } from "@/lib/site";
+import { splitLead } from "@/lib/tool-intro";
 import { softwareAppJsonLd } from "@/lib/schema";
 import type { UiLang } from "@/lib/pt-br";
 import type { ScoringRules } from "@/features/tool-trust/domain";
@@ -74,6 +75,7 @@ export default function ToolLanding({ t, children, lang = "en", trust }: { t: To
   const path = t.path ?? `/tools/${t.slug}/`, url = `${SITE_URL}${path}`, crumb = t.crumb ?? { name: "Tools", href: "/tools/" };
   const guides = (t.guides ?? []).map((s) => GUIDES.find((g) => g.slug === s)).filter((g): g is NonNullable<typeof g> => !!g);
   const hn = headingName(t);
+  const { top, below } = splitLead(t.lead, t.intro, t.leadBelow);
   return (
     <article className="space-y-12">
       <JsonLd data={[
@@ -85,13 +87,13 @@ export default function ToolLanding({ t, children, lang = "en", trust }: { t: To
       <header className="no-print">
         <nav aria-label="Breadcrumb" className="text-sm text-zinc-400"><Link prefetch={false} href={crumb.href} className="hover:text-zinc-200">{crumb.name}</Link> / {t.name}</nav>
         <h1 className="mt-3 text-3xl font-black text-zinc-50 sm:text-5xl">{t.h1}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-zinc-200">{t.intro ?? t.lead}</p>
+        <p className="mt-4 max-w-2xl text-lg text-zinc-200">{top}</p>
         {trust && <WhoRuns lang={lang} />}
       </header>
 
       {children && <section aria-labelledby="use"><h2 id="use" className="mb-4 font-display text-2xl font-bold text-white">{t.useHeading ?? u.use}</h2>{children}</section>}
 
-      {t.intro && t.leadBelow && <p className="no-print -mt-4 max-w-3xl leading-7 text-zinc-300" data-testid="lead-below">{t.lead}</p>}
+      {below && <p className="no-print -mt-4 max-w-3xl leading-7 text-zinc-300" data-testid="lead-below">{below}</p>}
 
       {t.glossary && t.glossary.length > 0 && (
         <aside className="no-print -mt-6 max-w-3xl rounded-xl border border-white/[0.14] bg-[#0a0b0d] p-4 text-sm text-zinc-300" aria-labelledby="words">
@@ -108,9 +110,9 @@ export default function ToolLanding({ t, children, lang = "en", trust }: { t: To
       </section>
 
       {t.table && (
-        <section className="no-print" aria-label={t.table.caption}>
+        <div className="no-print">
           <ScrollTable label={t.table.caption} caption={t.table.caption} head={t.table.head} rows={t.table.rows} />
-        </section>
+        </div>
       )}
 
       <section className="no-print" aria-labelledby="how"><h2 id="how" className="font-display text-2xl font-bold text-white">{u.how(hn)}</h2>

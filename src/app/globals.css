@@ -173,7 +173,7 @@ html[data-display] .aurora, html[data-display] canvas.hexfield, html[data-displa
 .fx-seam { position: relative; height: 1px; overflow: hidden; }
 .fx-seam::before { content: ""; position: absolute; top: 0; left: 0; height: 100%; width: 400%; background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent) 0 0 / 50% 100% repeat-x; animation: seam 7s linear infinite; will-change: transform; }
 @keyframes seam { to { transform: translateX(-50%); } }
-.fx-kicker { margin-bottom: 1rem; display: flex; align-items: center; gap: .75rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a1a1aa; }
+.fx-kicker { margin-bottom: 1rem; display: flex; align-items: center; gap: .75rem; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a1a1aa; }
 .fx-kicker::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, rgba(255,255,255,.18), transparent); }
 .fx-comb { --w: 6.2rem; --g: .25rem; flex-direction: column; align-items: flex-start; }
 .fx-comb-wide { display: none; }
@@ -184,7 +184,7 @@ html[data-display] .aurora, html[data-display] canvas.hexfield, html[data-displa
 .fx-comb-wide .fx-row:nth-child(even) { margin-left: calc((var(--w) + var(--g)) / 2); }
 .fx-hex { display: block; width: var(--w); height: calc(var(--w) * 1.1547); padding: 1.5px; background: rgba(255,255,255,.16); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: transform .25s ease, background .25s ease; outline: none; }
 .fx-hex > span { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: 0 .4rem; text-align: center; color: #d4d4d8; background: #0a0b0d; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background .25s ease, color .25s ease; }
-.fx-hex-label { font-size: .68rem; font-weight: 600; line-height: 1.1; }
+.fx-hex-label { font-size: .75rem; font-weight: 600; line-height: 1.1; }
 .fx-hex:hover, .fx-hex:focus-visible { transform: translateY(-3px); background: linear-gradient(135deg, #22d3ee, #a855f7); }
 .fx-hex:hover > span, .fx-hex:focus-visible > span { background: #0c1822; color: #fff; }
 .fx-log { display: flex; align-items: center; gap: .75rem; border-bottom: 1px dashed rgba(255,255,255,.14); padding: .55rem 0; color: #d4d4d8; outline: none; transition: color .2s, border-color .2s; }
@@ -211,3 +211,6 @@ html[data-display] .aurora, html[data-display] canvas.hexfield, html[data-displa
 /* Below-the-fold blocks are not styled, laid out or painted until they near the screen. Measured: about a third less style and layout work on the home page. The reserved height keeps the scrollbar steady. */
 .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 @media print { .cv-auto { content-visibility: visible; } }
+
+/* UX pass (2 Dec 2026): breadcrumb links get a full-height tap area (44 px) without moving the line they sit on. */
+nav[aria-label="Breadcrumb"] a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }

@@ -84,7 +84,7 @@ export default function SearchBox({ large = false, placeholder = "Search games, 
           {hits.map((h, n) => (
             <li key={h.href + h.title} id={`${uid}-opt-${n}`} role="option" aria-selected={n === i}>
               <Link href={h.href} tabIndex={-1} className={`flex min-h-11 items-center gap-3 px-4 py-3 outline-none ${n === i ? "bg-zinc-800" : "hover:bg-zinc-900"}`}>
-                <span className={`w-20 shrink-0 rounded-md px-2 py-0.5 text-center text-[11px] font-semibold ${KIND_STYLE[h.kind]}`}>{h.kind}</span>
+                <span className={`w-20 shrink-0 rounded-md px-2 py-0.5 text-center text-xs font-semibold ${KIND_STYLE[h.kind]}`}>{h.kind}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-zinc-50">{h.title}</span>
                   <span className="block truncate text-xs text-zinc-400">{h.sub}</span>

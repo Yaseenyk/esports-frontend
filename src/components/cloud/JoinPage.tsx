@@ -51,6 +51,7 @@ export default function JoinPage() {
     <div className="mx-auto max-w-md">
       <LangSwitch className="mb-4 justify-end" />
       <Waiting loading={loading} apiKey="/public/invite" label="Loading the invite"><div className="space-y-3"><Sk className="!h-8" w="70%" /><SkLines n={2} /><Sk className="!h-11" /><Sk className="!h-11" i={1} /></div></Waiting>
+      {!info && !loading && <h1 className="mb-3 font-display text-2xl font-bold text-white">Join a team</h1>}
       {err && !done && !orgHandled && <p ref={errBox} tabIndex={-1} role="alert" className="mb-4 rounded-xl border border-red-400/40 bg-red-500/10 p-4 text-red-100">{err}</p>}
       {notPlayer && !done && token && <JoinOrgFallback token={token} onHandled={setOrgHandled} />}
       {done ? (

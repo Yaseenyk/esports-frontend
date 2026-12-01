@@ -82,6 +82,23 @@ const FIELD = "input:not([type=checkbox]):not([type=radio]):not([type=button]):n
  * True while someone is typing in a field on the page (not in the feedback dialog). On phones the bubble then steps aside, so it
  * never sits over a select chevron, an input or a radio label while the on-screen keyboard is up.
  */
+/** True while the page is being scrolled down on a phone-size screen, so the bubble steps out of the way of what is being read. */
+export function useScrollingDown(): boolean {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setDown(y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return down;
+}
+
 export function useFieldFocus(): boolean {
   const [on, setOn] = useState(false);
   useEffect(() => {

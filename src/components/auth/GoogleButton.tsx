@@ -31,18 +31,24 @@ function loadGsi(): Promise<Gsi | null> {
  * "Continue with Google". Google draws its own button; when it hands back an ID token, onCredential sends it to our server,
  * which checks it. If the script cannot load, nothing is shown and email and password still work.
  */
-export default function GoogleButton({ onCredential, disabled, onReady }: { onCredential: (credential: string) => void; disabled?: boolean; onReady?: () => void }) {
+export default function GoogleButton({ onCredential, disabled, onReady, onUnavailable }: { onCredential: (credential: string) => void; disabled?: boolean; onReady?: () => void; onUnavailable?: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const cb = useRef(onCredential);
   cb.current = onCredential;
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
   const [ready, setReady] = useState(false);
+  // While Google's script loads, the button's height (44 px) is kept free, so the form below does not jump down when it
+  // appears (UX pass, 2 Dec 2026: the sign-up form moved about 110 px). If it cannot load, the space closes.
+  const [none, setNone] = useState(false);
+  const onNoneRef = useRef(onUnavailable);
+  onNoneRef.current = onUnavailable;
 
   useEffect(() => {
     let gone = false;
     void loadGsi().then((g) => {
-      if (gone || !g || !box.current) return;
+      if (gone) return;
+      if (!g || !box.current) { setNone(true); onNoneRef.current?.(); return; }
       g.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: (r) => { if (r.credential) cb.current(r.credential); } });
       g.accounts.id.renderButton(box.current, { type: "standard", theme: "filled_black", size: "large", text: "continue_with", shape: "pill", width: 320 });
       setReady(true);
@@ -52,7 +58,7 @@ export default function GoogleButton({ onCredential, disabled, onReady }: { onCr
   }, []);
 
   return (
-    <div className={`flex justify-center ${ready ? "" : "hidden"} ${disabled ? "pointer-events-none opacity-50" : ""}`} aria-disabled={disabled || undefined} data-testid="google-button">
+    <div className={`flex min-h-11 justify-center ${none ? "hidden" : ""} ${disabled ? "pointer-events-none opacity-50" : ""}`} aria-disabled={disabled || undefined} data-testid="google-button" aria-busy={!ready && !none ? true : undefined}>
       <div ref={box} style={{ colorScheme: "light" }} />
     </div>
   );

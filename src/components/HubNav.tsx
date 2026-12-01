@@ -148,7 +148,7 @@ export default function HubNav({ sections = SECTIONS, home = "/", homeAria = "Es
             <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/5 transition-colors group-hover:bg-white/10" />
             <motion.span whileHover={reduce ? undefined : { rotate: 60 }} transition={{ type: "spring", stiffness: 200, damping: 12 }} className="relative"><Mark className="h-8 w-8" /></motion.span>
           </button>
-          <Link href={home} className="shrink-0 rounded-full px-2 font-display text-[15px] font-bold tracking-tight text-white outline-none focus-visible:bg-white/10" aria-label={homeAria}>
+          <Link href={home} className="flex min-h-11 shrink-0 items-center rounded-full px-2 font-display text-[15px] font-bold tracking-tight text-white outline-none focus-visible:bg-white/10" aria-label={homeAria}>
             Esports<span className="bg-gradient-to-r from-cyan to-purple bg-clip-text text-transparent">Hub</span>
           </Link>
           <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-white/10 sm:block" />

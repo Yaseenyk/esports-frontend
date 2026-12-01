@@ -34,14 +34,14 @@ export default function DoubleElimination({ path = TOOL_PATHS["double-eliminatio
     const bye = s[0].kind === "bye" || s[1].kind === "bye";
     return (
       <li key={m.id} className="rounded-lg border border-white/[0.14] bg-[#0f1013] p-2 text-sm">
-        <p className="mb-1 text-[11px] font-medium text-zinc-400">{m.id} · {roundTitle(m, wRounds)}</p>
+        <p className="mb-1 text-xs font-medium text-zinc-400">{m.id} · {roundTitle(m, wRounds)}</p>
         {[0, 1].map((side) => {
           const slot = s[side]!;
           const won = picks[m.id] === side && played;
           return (
             <button key={side} type="button" disabled={!played || bye} aria-pressed={won} onClick={() => pick(m.id, side as 0 | 1)}
               className={`mt-1 flex min-h-11 w-full items-center justify-between gap-2 rounded-md border px-2 py-1.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cyan ${won ? "border-cyan bg-[#0c1d27] text-white" : "border-white/10 text-zinc-200"} ${!played ? "cursor-default text-zinc-400" : "hover:border-white/30"}`}>
-              <span className="truncate">{label(slot)}</span>{slot.kind === "team" && <span className="shrink-0 text-[11px] text-zinc-400">#{slot.seed}</span>}
+              <span className="truncate">{label(slot)}</span>{slot.kind === "team" && <span className="shrink-0 text-xs text-zinc-400">#{slot.seed}</span>}
             </button>
           );
         })}

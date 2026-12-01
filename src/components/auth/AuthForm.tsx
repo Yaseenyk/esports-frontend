@@ -45,7 +45,7 @@ export default function AuthForm({ initialMode = "login", onDone, intro, showTab
   const uid = useId();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState(""), [name, setName] = useState(""), [pw, setPw] = useState("");
-  const [show, setShow] = useState(false), [adult, setAdult] = useState(false), [gReady, setGReady] = useState(false);
+  const [show, setShow] = useState(false), [adult, setAdult] = useState(false), [gReady, setGReady] = useState(false), [gNone, setGNone] = useState(false);
   const [caps, setCaps] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [formErr, setFormErr] = useState(""), [taken, setTaken] = useState(false);
@@ -130,10 +130,10 @@ export default function AuthForm({ initialMode = "login", onDone, intro, showTab
       )}
 
       <div className="space-y-2">
-        <GoogleButton onCredential={withGoogle} onReady={() => setGReady(true)} disabled={busy || (register && !adult)} />
-        {gReady && register && !adult && <p className="text-center text-xs text-zinc-400">Tick the box above, then continue with Google.</p>}
+        <GoogleButton onCredential={withGoogle} onReady={() => setGReady(true)} onUnavailable={() => setGNone(true)} disabled={busy || (register && !adult)} />
+        {!gNone && register && !adult && <p className="text-center text-xs text-zinc-400">Tick the box above, then continue with Google.</p>}
       </div>
-      {gReady && <div className="flex items-center gap-3 text-xs text-zinc-400" aria-hidden="true"><span className="h-px flex-1 bg-white/10" />{register ? "or sign up with email" : "or sign in with email"}<span className="h-px flex-1 bg-white/10" /></div>}
+      {!gNone && <div className="flex items-center gap-3 text-xs text-zinc-400" aria-hidden="true"><span className="h-px flex-1 bg-white/10" />{register ? "or sign up with email" : "or sign in with email"}<span className="h-px flex-1 bg-white/10" /></div>}
 
       {register && (
         <div>

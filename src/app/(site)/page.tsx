@@ -61,7 +61,7 @@ export default function Home() {
           <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0a0b0d] px-3 py-1 text-xs font-semibold uppercase tracking-widest text-cyan">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan" /> From sign-up to trophy. Free.
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.08] text-white sm:text-6xl">Free <span className="text-sheen">tournament tools</span> for organisers: from <span className="whitespace-nowrap">sign-up</span> to trophy</h1>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.08] text-white sm:text-6xl">Free <span className="text-cyan">tournament tools</span> for organisers: from <span className="whitespace-nowrap">sign-up</span> to trophy</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-200">{SITE_DESCRIPTION}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/tools/id-cards/" className="btn">Make ID cards</Link>
@@ -91,7 +91,7 @@ export default function Home() {
       </Reveal>
 
       <section aria-labelledby="tools">
-        <Reveal className="mb-6 flex items-end justify-between gap-3"><h2 id="tools" className="text-3xl font-bold text-white">Free tools</h2><Link prefetch={false} href="/tools/" className="text-sm font-medium text-cyan hover:underline">All tools</Link></Reveal>
+        <Reveal className="mb-6 flex items-end justify-between gap-3"><h2 id="tools" className="text-3xl font-bold text-white">Free tools</h2><Link prefetch={false} href="/tools/" className="inline-flex min-h-11 items-center text-sm font-medium text-cyan hover:underline">All tools</Link></Reveal>
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {organiserTools().map((t) => <ToolCard key={t.slug} t={t} />)}
         </Stagger>

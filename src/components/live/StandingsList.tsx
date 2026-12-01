@@ -25,7 +25,7 @@ function Card({ c, open, onToggle, pinned = false }: { c: StandingCard; open: bo
         <span className="block break-words text-[17px] font-bold leading-snug text-white"><span className="sr-only">Rank {c.rank}: </span>{c.name}</span>
         {pinned && <span className="block text-xs font-semibold uppercase tracking-wider text-cyan">Your team</span>}
       </span>
-      {c.total && <span className="shrink-0 text-right"><span className="block text-2xl font-extrabold leading-none tabular-nums text-white">{c.total}</span>{c.totalLabel && <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{c.totalLabel}</span>}</span>}
+      {c.total && <span className="shrink-0 text-right"><span className="block text-2xl font-extrabold leading-none tabular-nums text-white">{c.total}</span>{c.totalLabel && <span className="mt-1 block text-xs font-semibold uppercase tracking-wider text-zinc-400">{c.totalLabel}</span>}</span>}
       {has && <span aria-hidden="true" className={`shrink-0 text-zinc-400 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}>▾</span>}
     </>
   );
