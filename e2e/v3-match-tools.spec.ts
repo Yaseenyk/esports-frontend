@@ -75,7 +75,10 @@ test.describe("flags on", () => {
     expect(posted).toEqual([]);
 
     await page.getByLabel("Room name").fill("Match 3 lobby");
-    await page.getByLabel("Match starts at").fill("2026-12-01T18:30");
+    // two days from now (a fixed date stopped working once it was in the past, Dec 2026); datetime-local wants YYYY-MM-DDTHH:MM
+    const soon = new Date(Date.now() + 2 * 86_400_000);
+    const local = new Date(soon.getTime() - soon.getTimezoneOffset() * 60_000).toISOString().slice(0, 11) + "18:30";
+    await page.getByLabel("Match starts at").fill(local);
     await page.getByLabel("Captains can see it").selectOption("15");
     await page.getByLabel("Room ID").fill("ROOM-778812");
     await page.getByLabel("Room password").fill("tiger42");
