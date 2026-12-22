@@ -1,0 +1,22 @@
+{
+  "_why": "Core-update recovery, batch 1 (owner, 23 Dec 2026). These guides stay online for old links but are noindex, out of the sitemap and not listed, so Google judges the site on its strongest pages. Remove a slug to bring it back. See D:/Streamer OS/resume/core-update-recovery-plan.md.",
+  "guides": [
+    "student-id-card-format",
+    "esports-tournament-rules-template",
+    "certificate-wording",
+    "choosing-a-tournament-format",
+    "cricket-tournament-poster-ideas",
+    "id-card-kaise-banaye",
+    "certificate-kaise-banaye",
+    "sponsor-pitch",
+    "random-team-generator-for-fair-teams",
+    "bgmi-tournament-rules-template",
+    "bgmi-tournament-schedule-template",
+    "efootball-tournament-rules-template",
+    "how-to-make-an-esports-team",
+    "cricket-net-run-rate-explained",
+    "double-elimination-bracket-explained",
+    "how-to-seed-a-tournament-bracket",
+    "football-points-system-and-tiebreakers"
+  ]
+}

@@ -1,5 +1,10 @@
 {
   "bgmi-team-names-ideas": "esports-team-names-ideas",
   "free-fire-team-names-ideas": "esports-team-names-ideas",
-  "free-fire-tournament-poster-guide": "free-fire-tournament-poster"
+  "free-fire-tournament-poster-guide": "free-fire-tournament-poster",
+  "free-fire-tournament-registration-form-template": "tournament-registration-form-fields",
+  "fixture-maker-for-football-and-cricket": "football-cricket-tournament-maker",
+  "bgmi-and-free-fire-custom-room-setup-guide": "run-a-custom-room-tournament",
+  "bgmi-custom-room-tournament": "run-a-custom-room-tournament",
+  "event-gate-checkin": "qr-code-attendance"
 }

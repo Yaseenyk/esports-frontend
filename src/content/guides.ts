@@ -3,6 +3,7 @@ import { MORE_GUIDES } from "./guides-more";
 import { GROWTH_GUIDES } from "./guides-growth";
 import { LIVE_NOW, RELEASED } from "./scheduled";
 import MERGED_JSON from "./merged-guides.json";
+import HOLD_JSON from "./search-hold.json";
 
 /** Inline links are written as [text](/path/) inside paragraphs, lists and notes. */
 export type Block =
@@ -865,4 +866,6 @@ export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug)
  */
 export const MERGED: Record<string, string> = MERGED_JSON;
 /** The guides a visitor or a search engine is pointed to: every live guide except the merged ones. */
-export const LISTED_GUIDES: Guide[] = GUIDES.filter((g) => !MERGED[g.slug]);
+/** Guides held out of search (src/content/search-hold.json): online for old links, noindex, not in the sitemap, not listed. */
+export const HELD: ReadonlySet<string> = new Set(HOLD_JSON.guides);
+export const LISTED_GUIDES: Guide[] = GUIDES.filter((g) => !MERGED[g.slug] && !HELD.has(g.slug));

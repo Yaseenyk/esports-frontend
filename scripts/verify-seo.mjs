@@ -12,6 +12,8 @@ const NOINDEX = [/^\/games\//, /^\/events\//, /^\/communities\//, /^\/manage\//,
 // Guides merged into a stronger guide (src/content/merged-guides.json): their pages stay for old links but must be noindex and out of the sitemap.
 const MERGED_GUIDES = Object.keys(JSON.parse(fs.readFileSync(path.resolve("src/content/merged-guides.json"), "utf8")));
 for (const slug of MERGED_GUIDES) NOINDEX.push(new RegExp(`^/guides/${slug}/$`));
+// Guides held out of search (src/content/search-hold.json, core-update recovery): same rule, noindex and out of the sitemap.
+for (const slug of JSON.parse(fs.readFileSync(path.resolve("src/content/search-hold.json"), "utf8")).guides) NOINDEX.push(new RegExp(`^/guides/${slug}/$`));
 // Portuguese (Brazil) pages stay noindex, out of the sitemap and without hreflang until a native reader approves each one: a page is
 // indexable only with a date in PT_BR_REVIEWED (src/lib/pt-br.ts). Any /pt-br/ page without a date there must be noindex.
 const PT_SRC = fs.readFileSync(path.resolve("src/lib/pt-br.ts"), "utf8");
