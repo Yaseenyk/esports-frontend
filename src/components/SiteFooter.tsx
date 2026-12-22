@@ -7,7 +7,9 @@ import { TOOL_TILES as TILE } from "@/lib/tool-icons";
 
 
 /** The guides worth a place in the footer, by slug. The rest are one click away on the guides page. */
-const FEATURED: [string, string][] = [["run-a-campus-tournament", "Run a college tournament"], ["esports-tournament-rules-template", "Tournament rules template"], ["choosing-a-tournament-format", "Choosing a format"], ["free-fire-tournament-organiser", "Free Fire tournaments"], ["bgmi-custom-room-tournament", "BGMI custom rooms"], ["valorant-tournament-organiser", "Valorant tournaments"], ["tournament-bracket-template", "Bracket template"], ["student-id-card-format", "Student ID card format"], ["qr-code-attendance", "QR code attendance"], ["tournament-registration-form-fields", "Registration form fields"]];
+const FEATURED: [string, string][] = [["run-a-campus-tournament", "Run a college tournament"], ["run-a-custom-room-tournament", "Custom room tournaments"], ["free-fire-tournament-organiser", "Free Fire tournaments"], ["valorant-tournament-organiser", "Valorant tournaments"], ["tournament-bracket-template", "Bracket template"], ["swiss-system-tournament-explained", "Swiss system explained"], ["points-table", "Battle royale points table"], ["player-id-cards", "Player ID cards"], ["qr-code-attendance", "QR code attendance"], ["tournament-registration-form-fields", "Registration form fields"]];
+/** How many guides the footer shows. A featured guide that is merged or held from search drops out, and the next listed guide takes its place. */
+const FOOTER_GUIDES = 10;
 const LEGAL: [string, string][] = [["All tools", "/tools/"], ["Esports ID card maker", "/id-card-maker/esports/"], ["Free tournament software compared", "/compare/free-tournament-software-india/"], ["About", "/about/"], ["Developers", "/developers/"], ["Contact", "/contact/"], ["Privacy", "/privacy/"], ["Terms", "/terms/"]];
 
 function Hex({ slug }: { slug: string }) {
@@ -31,7 +33,9 @@ const chunk = <T,>(a: T[], sizes: number[]) => { const out: T[][] = []; let i = 
  */
 export default function SiteFooter() {
   const slugs = TOOLS.map((t) => t.slug).filter((s) => TILE[s]);
-  const guides = FEATURED.map(([s, label]) => { const g = GUIDES.find((x) => x.slug === s); return g ? { slug: g.slug, title: g.title, label } : null; }).filter((g): g is { slug: string; title: string; label: string } => !!g);
+  const featured = FEATURED.flatMap(([s, label]) => { const g = GUIDES.find((x) => x.slug === s); return g ? [{ slug: g.slug, title: g.title, label }] : []; });
+  const rest = GUIDES.filter((g) => !featured.some((f) => f.slug === g.slug)).map((g) => ({ slug: g.slug, title: g.title, label: g.title }));
+  const guides = [...featured, ...rest].slice(0, FOOTER_GUIDES);
   return (
     <footer className="cv-auto no-print mt-20 px-4 pb-8 text-sm text-zinc-400">
       <div className="fx-seam mx-auto max-w-6xl" aria-hidden="true" />
