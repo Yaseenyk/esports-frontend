@@ -24,7 +24,7 @@ export default function Page() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "OBS overlay kit", item: `${SITE_URL}${KIT_PATH}` }] }} />
       <header className="max-w-3xl space-y-4">
         <nav aria-label="Breadcrumb" className="text-sm text-zinc-400"><Link href="/" className="hover:text-zinc-100">Home</Link> / OBS overlay kit</nav>
-        <h1 className="font-display text-3xl text-zinc-100 sm:text-4xl">OBS overlay kit for esports points tables</h1>
+        <h1 className="font-display text-3xl font-bold text-zinc-100 sm:text-4xl">OBS overlay kit for esports points tables</h1>
         <p className="text-base leading-7 text-zinc-300">
           A live points table, top fraggers and team cards for your tournament stream, added to OBS as Browser Sources. Free, no account, and
           the data never leaves your PC (<Link href={KIT_GUIDE_PATH} className={link}>OBS setup guide</Link>).
