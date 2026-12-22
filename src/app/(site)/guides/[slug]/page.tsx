@@ -25,7 +25,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: pageTitle(g.seoTitle ?? g.title), description: g.description, alternates: { canonical: url, languages: hreflangFor(url) },
     // A merged guide stays online for old links, but search engines are pointed at the guide that replaced it.
-    ...(MERGED[g.slug] || HELD.has(g.slug) ? { robots: { index: false, follow: true } } : {}),
+    ...(MERGED[g.slug] ? { robots: { index: false, follow: true } } : {}),
+    // A held guide (search-hold.json) is hidden from Google only: the hold answers Google's quality verdict on the site, while Bing
+    // (which ChatGPT search relies on, and which sends this site most of its visitors) keeps the page. 23 Dec 2026.
+    ...(HELD.has(g.slug) && !MERGED[g.slug] ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } } : {}),
     openGraph: { type: "article", title: g.seoTitle ?? g.title, description: g.description, url, publishedTime: g.published, modifiedTime: g.updated, images: [og] },
     twitter: { card: "summary_large_image", title: g.seoTitle ?? g.title, description: g.description, images: [og] },
   };

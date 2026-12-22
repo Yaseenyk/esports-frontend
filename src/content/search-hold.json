@@ -1,5 +1,5 @@
 {
-  "_why": "Core-update recovery, batch 1 (owner, 23 Dec 2026). These guides stay online for old links but are noindex, out of the sitemap and not listed, so Google judges the site on its strongest pages. Remove a slug to bring it back. See D:/Streamer OS/resume/core-update-recovery-plan.md.",
+  "_why": "Core-update recovery, batch 1 (owner, 23 Dec 2026). These guides stay online and stay in Bing (ChatGPT sends this site most of its visitors through it), but are noindex for Google only (<meta name=googlebot>), out of the sitemap and not listed, so Google judges the site on its strongest pages. Remove a slug to bring it back. See D:/Streamer OS/resume/core-update-recovery-plan.md.",
   "guides": [
     "student-id-card-format",
     "esports-tournament-rules-template",

@@ -97,7 +97,9 @@ let indexable = 0;
 for (const p of pages) {
   const html = fs.readFileSync(p.file, "utf8");
   const robots = attr(html, /<meta name="robots" content="([^"]*)"/);
-  const noindex = !!robots && /noindex/.test(robots);
+  // a held guide is noindex for Google only (<meta name="googlebot">), so Bing and the AI assistants that use it keep the page
+  const googleOnly = /noindex/.test(attr(html, /<meta name="googlebot" content="([^"]*)"/) ?? "");
+  const noindex = (!!robots && /noindex/.test(robots)) || googleOnly;
   const wantNoindex = isNoindexPath(p.url);
   if (p.url === "/404/") continue;
   if (wantNoindex && !noindex) bad(p.url, "should be noindex but is not");
