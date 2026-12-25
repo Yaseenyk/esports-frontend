@@ -2,7 +2,7 @@
 export const GTM_ID = "GTM-MD3J4FKT";
 
 /** Microsoft Clarity project (page heat maps and session replays). Loaded by the same gated loader as Tag Manager, so only on public marketing pages and never for Do Not Track or Global Privacy Control. */
-export const CLARITY_ID = "zc6l88ze13";
+export const CLARITY_ID = "zyi650rul5";
 
 /** The tags load only on the real website. Local runs, previews and automated tests must never send hits to the owner's analytics (a test run once added 2,800 fake page views). */
 export const TAG_HOSTS = ["esport.streamerosai.com"];
