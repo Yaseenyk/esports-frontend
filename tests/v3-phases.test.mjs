@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { deviceToUtcIso, istDayRange, istToUtcIso, slotTimeText, todayIst } from "../src/features/scrims/time.ts";
-import { boardSearch, parseBoardFilters, validateSlotForm, EMPTY_FORM } from "../src/features/scrims/filters.ts";
+import { boardSearch, parseBoardFilters, validateSlotForm, fieldOfCode, fixSummary, EMPTY_FORM } from "../src/features/scrims/filters.ts";
 import { boardQuery, toBoardPage, toIncoming, toMySlot, toSent, toSlot } from "../src/features/scrims/services/scrims.api.ts";
 import { toOwnPlayerPage, toOwnTeamPage, toPlayerPage, toTeamPage, toTeamPageList, toVisibility } from "../src/features/profiles/services/profiles.adapter.ts";
 import { BLOCKER_TEXT, VISIBILITY_CHOICES, visibilityLabel } from "../src/features/profiles/domain.ts";
@@ -55,6 +55,23 @@ test("post-a-scrim checks: team, game, time window, slots, a handle not an email
   assert.match(validateSlotForm({ ...ok, day: "2027-01-15" }, now).day ?? "", /30 days/);
   assert.ok(validateSlotForm({ ...ok, slots: "25" }, now).slots);
   assert.match(validateSlotForm({ ...ok, contact: "me@example.com" }, now).contact ?? "", /email/);
+});
+test("post-a-scrim checks say in the browser what the server would refuse (two captains pressed Post ten times each)", () => {
+  const now = Date.parse("2026-12-01T00:00:00Z");
+  const ok = { ...EMPTY_FORM, teamProfileId: "t1", game: "bgmi", day: "2026-12-02", time: "21:00", slots: "4", contact: "capt#1" };
+  assert.match(validateSlotForm({ ...ok, contact: "98765 43210" }, now).contact ?? "", /phone number/);
+  assert.match(validateSlotForm({ ...ok, contact: "ign: rohan!" }, now).contact ?? "", /letters, digits/);
+  assert.match(validateSlotForm({ ...ok, skillNote: "T2 squads, call 9876543210" }, now).skillNote ?? "", /phone number/);
+  assert.match(validateSlotForm({ ...ok, skillNote: "join discord.gg/abc" }, now).skillNote ?? "", /link/);
+  assert.match(validateSlotForm({ ...ok, skillNote: "ping @rohan_igl" }, now).skillNote ?? "", /@handle/);
+  assert.match(validateSlotForm({ ...ok, server: "www.example.com" }, now).server ?? "", /link/);
+  assert.deepEqual(validateSlotForm({ ...ok, skillNote: "Tier 2 squads, T3 welcome", server: "Mumbai" }, now), {});
+  assert.equal(fieldOfCode("contact_has_phone"), "contact");
+  assert.equal(fieldOfCode("skillNote_contact_outside"), "skillNote");
+  assert.equal(fieldOfCode("starts_too_soon"), "day");
+  assert.equal(fieldOfCode("slot_cap"), null);
+  assert.equal(fixSummary({ contact: "x", day: "y" }), "Not posted yet. Check the date and time, your contact.");
+  assert.equal(fixSummary({}), "");
 });
 
 // ---------------- scrims: adapters ----------------

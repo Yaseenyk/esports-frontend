@@ -31,7 +31,8 @@ export default function ToolStep({ n, title, hint, status, done = false, actions
           <h3 id={hid} className="font-display text-lg font-bold leading-tight text-white"><span className="sr-only">{stepWord} {n}: </span>{title}</h3>
           {hint && <p className="mt-1 text-sm leading-6 text-zinc-300">{hint}</p>}
         </div>
-        {(status || actions) && <div className="flex flex-wrap items-center gap-2">{status && <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-zinc-200">{status}</span>}{actions}</div>}
+        {/* The status is plain text on purpose: as a bordered pill, phone visitors tapped it again and again, taking it for a button (visit data, Dec 2026). */}
+        {(status || actions) && <div className="flex flex-wrap items-center gap-2">{status && <span className="text-xs font-semibold text-zinc-400">{status}</span>}{actions}</div>}
       </header>
       {children}
     </section>

@@ -16,7 +16,8 @@ export default function PortugueseOffer({ href }: { href: string }) {
     let dismissed = false;
     try { dismissed = localStorage.getItem(KEY) === "1"; } catch { /* private mode: show it, closing still hides it for this page */ }
     const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-    if (!dismissed && (langs[0] ?? "").toLowerCase().startsWith("pt")) setShow(true);
+    // any Portuguese in the list, not only the first: Brazilian visitors with a Spanish-first browser were machine-translating this page (visit data, Dec 2026)
+    if (!dismissed && langs.some((l) => (l ?? "").toLowerCase().startsWith("pt"))) setShow(true);
   }, []);
   if (!show) return null;
   const close = () => { setShow(false); try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } };

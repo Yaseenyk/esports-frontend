@@ -9,7 +9,7 @@ import {
   blockPoster, blockRequester, cancelSlot, createMyTeam, createSlot, fetchBlocks, fetchBoard, fetchIncoming, fetchMySlots, fetchMyTeams, fetchSent, reportSlot, requestSlot, respondTo, unblock, withdrawRequest,
 } from "@/features/scrims/services/scrims.api";
 import { toUtcIso, todayIst, type Zone } from "@/features/scrims/time";
-import { BOARD_KEYS as KEYS, EMPTY_FORM, boardSearch, parseBoardFilters, prefillFromSearch, validateSlotForm, type SlotForm } from "@/features/scrims/filters";
+import { BOARD_KEYS as KEYS, EMPTY_FORM, FIELD_ORDER, boardSearch, fieldOfCode, fixSummary, parseBoardFilters, prefillFromSearch, validateSlotForm, type SlotForm } from "@/features/scrims/filters";
 
 export { boardSearch, parseBoardFilters, validateSlotForm };
 
@@ -90,26 +90,47 @@ export function useNewScrim() {
   const [createdId, setCreatedId] = useState<string | null>(null);
   const set = <K extends keyof SlotForm>(k: K, v: SlotForm[K]) => setForm((f) => ({ ...f, [k]: v }));
   useEffect(() => { const pre = prefillFromSearch(window.location.search); if (Object.keys(pre).length) setForm((f) => ({ ...f, ...pre })); }, []);
-  const submit = async () => {
-    const e = validateSlotForm(form);
-    setErrors(e); setServerError("");
-    if (Object.keys(e).length > 0) return;
-    setBusy(true);
-    const r = await createSlot({ teamProfileId: form.teamProfileId, game: form.game, startsAt: toUtcIso(form.zone, form.day, form.time), region: form.region, server: form.server.trim() || undefined, skillNote: form.skillNote.trim() || undefined, slots: Number(form.slots), contact: form.contact.trim() });
-    setBusy(false);
-    if (r.ok && r.data) setCreatedId(r.data.id);
-    else if (!r.ok) setServerError(scrimError(r.failure));
+  /** Move to the first field that needs fixing: its message is often above the visible part of the page. */
+  const goTo = (e: Partial<Record<keyof SlotForm, string>>) => {
+    const first = FIELD_ORDER.find((k) => e[k]);
+    if (!first) return;
+    const ids: Record<string, string[]> = { teamProfileId: ["ns-team", "ns-new-team"], game: ["ns-game"], day: ["ns-day"], server: ["ns-server"], slots: ["ns-slots"], skillNote: ["ns-note"], contact: ["ns-contact"] };
+    const el = (ids[first] ?? []).map((id) => document.getElementById(id)).find(Boolean);
+    if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); }
   };
-  const createTeam = async (name: string): Promise<boolean> => {
+  /** typedTeam: a team name typed in the "Your team name" box but not yet made. Posting makes the team page first, so it is one step. */
+  const submit = async (typedTeam = "") => {
+    setServerError("");
+    let teamProfileId = form.teamProfileId;
+    if (!teamProfileId && typedTeam.trim()) {
+      const t = await makeTeam(typedTeam);
+      if (!t) { setErrors({ teamProfileId: "The team was not made. See the message under the team name." }); setServerError("Not posted yet. Check your team."); goTo({ teamProfileId: "x" }); return; }
+      teamProfileId = t.id;
+    }
+    const now = { ...form, teamProfileId };
+    const e = validateSlotForm(now);
+    setErrors(e);
+    if (Object.keys(e).length > 0) { setServerError(fixSummary(e)); goTo(e); return; }
+    setBusy(true);
+    const r = await createSlot({ teamProfileId, game: now.game, startsAt: toUtcIso(now.zone, now.day, now.time), region: now.region, server: now.server.trim() || undefined, skillNote: now.skillNote.trim() || undefined, slots: Number(now.slots), contact: now.contact.trim() });
+    setBusy(false);
+    if (r.ok && r.data) { setCreatedId(r.data.id); return; }
+    if (r.ok) return;
+    const field = fieldOfCode(r.failure.code);
+    if (field) { const fe = { [field]: scrimError(r.failure) }; setErrors(fe); setServerError(fixSummary(fe)); goTo(fe); }
+    else setServerError(scrimError(r.failure));
+  };
+  const makeTeam = async (name: string): Promise<{ id: string; name: string } | null> => {
     const n = name.trim();
-    if (n.length < 2 || n.length > 60) { setTeamError("A team name is 2 to 60 characters."); return false; }
+    if (n.length < 2 || n.length > 60) { setTeamError("A team name is 2 to 60 characters."); return null; }
     setTeamBusy(true); setTeamError("");
     const r = await createMyTeam(n);
     setTeamBusy(false);
-    if (r.ok && r.data) { const t = r.data; setMade((m) => [t, ...m]); setForm((f) => ({ ...f, teamProfileId: t.id })); setErrors((e) => ({ ...e, teamProfileId: undefined })); return true; }
+    if (r.ok && r.data) { const t = r.data; setMade((m) => [t, ...m]); setForm((f) => ({ ...f, teamProfileId: t.id })); setErrors((e) => ({ ...e, teamProfileId: undefined })); return t; }
     if (!r.ok) setTeamError(scrimError(r.failure));
-    return false;
+    return null;
   };
+  const createTeam = async (name: string): Promise<boolean> => (await makeTeam(name)) !== null;
   return { session, teams, form, set, errors, busy, serverError, createdId, submit, minDay: todayIst(), createTeam, teamBusy, teamError };
 }
 

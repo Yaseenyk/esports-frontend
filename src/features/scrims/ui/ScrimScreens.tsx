@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GAMES, gameLabel } from "@/features/shared/games";
 import { explainFailure } from "@/features/shared/failure";
 import { useAdult } from "@/features/shared/hooks/useAdult";
@@ -165,6 +165,8 @@ export function NewScrimScreen() {
   const [addTeam, setAddTeam] = useState(false);
   const adult = useAdult(!!f.session);
   const { form, set, errors } = f;
+  // a team made by "Create team" or by posting: go back to the team list with it chosen
+  useEffect(() => { if (form.teamProfileId) setAddTeam(false); }, [form.teamProfileId]);
   if (f.createdId) {
     return (
       <div className="mx-auto max-w-3xl space-y-4"><h1 className={h1}>Scrim posted</h1>
@@ -176,10 +178,10 @@ export function NewScrimScreen() {
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className={h1}>Post a scrim</h1>
       {adult.unavailable ? <NotAvailable what="The scrim finder" /> : !f.session ? <SignInPrompt what="Sign in to post a scrim. You also need to confirm you are 18 or older." next="/scrims/new/" /> : adult.known && !adult.adult ? <AdultGate busy={adult.busy} error={adult.error} onConfirm={adult.confirm} /> : (
-        <form onSubmit={(e) => { e.preventDefault(); void f.submit(); }} className={`${box} space-y-5`} noValidate>
+        <form onSubmit={(e) => { e.preventDefault(); void f.submit(f.teams.length === 0 || addTeam ? teamName : ""); }} className={`${box} space-y-5`} noValidate>
           {f.teams.length === 0 || addTeam ? (
             <div className="space-y-2">
-              <TextInput id="ns-new-team" label="Your team name" value={teamName} onChange={setTeamName} maxLength={60} error={f.teamError || (f.teams.length === 0 ? errors.teamProfileId : undefined)} help="This makes your team page (private until you publish it). Only the name is shown on the board." />
+              <TextInput id="ns-new-team" label="Your team name" value={teamName} onChange={setTeamName} maxLength={60} error={f.teamError || (f.teams.length === 0 ? errors.teamProfileId : undefined)} help="This makes your team page (private until you publish it) when you post. Only the name is shown on the board." />
               <div className="flex flex-wrap gap-2">
                 <button type="button" disabled={f.teamBusy} onClick={async () => { if (await f.createTeam(teamName)) setAddTeam(false); }} className={btnSecondary}>{f.teamBusy ? "Creating" : "Create team"}</button>
                 {f.teams.length > 0 && <button type="button" onClick={() => setAddTeam(false)} className={btnSecondary}>Cancel</button>}
@@ -188,7 +190,7 @@ export function NewScrimScreen() {
           ) : (
             <div className="space-y-1.5">
               <SelectInput id="ns-team" label="Your team" value={form.teamProfileId} onChange={(v) => set("teamProfileId", v)} blank="Choose your team page" options={f.teams.map((t) => ({ value: t.id, label: t.name }))} error={errors.teamProfileId} help="Only its name is shown on the board." />
-              <button type="button" onClick={() => { setTeamName(""); setAddTeam(true); }} className={link}>+ New team</button>
+              <button type="button" onClick={() => { setTeamName(""); set("teamProfileId", ""); setAddTeam(true); }} className={link}>+ New team</button>
             </div>
           )}
           <SelectInput id="ns-game" label="Game" value={form.game} onChange={(v) => set("game", v)} options={GAMES} blank="Choose a game" error={errors.game} />
@@ -204,11 +206,11 @@ export function NewScrimScreen() {
           <p className={helper}>At least 15 minutes from now and at most 30 days ahead. Everyone sees it in India time unless they switch to their own.</p>
           <div className="grid gap-4 sm:grid-cols-3">
             <SelectInput id="ns-region" label="Region" value={form.region} onChange={(v) => set("region", v)} options={REGIONS} />
-            <TextInput id="ns-server" label="Server (optional)" value={form.server} onChange={(v) => set("server", v)} maxLength={40} help="For example Mumbai or Asia." />
+            <TextInput id="ns-server" label="Server (optional)" value={form.server} onChange={(v) => set("server", v)} maxLength={40} error={errors.server} help="For example Mumbai or Asia." />
             <TextInput id="ns-slots" label="Teams needed" value={form.slots} onChange={(v) => set("slots", v.replace(/\D/g, "").slice(0, 2))} inputMode="numeric" error={errors.slots} help="1 to 24." />
           </div>
           <TextArea id="ns-note" label="Skill note (optional)" value={form.skillNote} onChange={(v) => set("skillNote", v)} rows={3} max={200} error={errors.skillNote} help="For example: tier 2 squads, T3 welcome. Public: no links, phone numbers, @handles or DM-me lines." />
-          <TextInput id="ns-contact" label="Your contact" value={form.contact} onChange={(v) => set("contact", v)} maxLength={40} error={errors.contact} help="A game or Discord handle. Never on the board: shown only to captains you accept." />
+          <TextInput id="ns-contact" label="Your contact" value={form.contact} onChange={(v) => set("contact", v)} maxLength={40} error={errors.contact} help="Your in-game name or Discord username. Phone numbers, emails and links are not accepted. Never on the board: shown only to captains you accept." />
           {f.serverError && <p role="alert" className="text-sm text-danger"><span aria-hidden="true">! </span>{f.serverError}</p>}
           <button type="submit" disabled={f.busy} className={btnPrimary}>{f.busy ? "Posting" : "Post scrim"}</button>
         </form>
