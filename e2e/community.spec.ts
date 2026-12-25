@@ -175,7 +175,7 @@ test("trust page: an eligible player rates with proof; server errors are explain
   await expect(page.getByLabel("Name shown with your rating")).toHaveValue("Olivia Test");
   await page.getByRole("button", { name: "Publish my rating" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Paste the link" })).toBeVisible();
-  await page.getByLabel("The link to your pass").fill("https://esports.streamerosai.com/pass/?t=abcdefgh12345678");
+  await page.getByLabel("The link to your pass").fill("https://esport.streamerosai.com/pass/?t=abcdefgh12345678");
   await page.getByLabel("Overall").selectOption("4");
   await page.getByLabel("Kept to the schedule").selectOption("4");
   await page.getByLabel("Fair rules and results").selectOption("5");
@@ -185,7 +185,7 @@ test("trust page: an eligible player rates with proof; server errors are explain
   await page.getByRole("button", { name: "Publish my rating" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Your rating is published" })).toBeVisible();
   const post = seen.filter((s) => s.method === "POST" && s.path.endsWith("/ratings")).at(-1)!;
-  expect(post.body).toMatchObject({ stars: 4, onTime: 4, fair: 5, communication: 3, displayName: "Olivia Test", proof: { kind: "pass", link: "https://esports.streamerosai.com/pass/?t=abcdefgh12345678" } });
+  expect(post.body).toMatchObject({ stars: 4, onTime: 4, fair: 5, communication: 3, displayName: "Olivia Test", proof: { kind: "pass", link: "https://esport.streamerosai.com/pass/?t=abcdefgh12345678" } });
   // report a review
   await page.getByRole("button", { name: "Report this review" }).first().click();
   await page.getByLabel("What is wrong?").selectOption("false_claim");

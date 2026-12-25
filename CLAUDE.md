@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Esports Hub (https://esports.streamerosai.com): free tools for Indian esports organisers (ID cards, brackets, points table,
+Esports Hub (https://esport.streamerosai.com): free tools for Indian esports organisers (ID cards, brackets, points table,
 check-in, display screens, registration) growing into an ecosystem: public tournament pages, an Esports Resume, a Looking for
 Team / Player board, Discord automation and a dispute portal.
 

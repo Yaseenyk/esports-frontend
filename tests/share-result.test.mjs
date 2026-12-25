@@ -12,15 +12,15 @@ const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8")
 const table = { v: "table", d: { title: "Standings", head: ["#", "Team", "Total"], rows: [["1", "Alpha", "30"], ["2", "Bravo", "20"]], strong: 2 } };
 
 test("the footer is the made-with line plus the tool page address, without https or the closing slash", () => {
-  assert.equal(SITE_HOST, "esports.streamerosai.com");
-  assert.equal(toolLink("/points-table/free-fire/"), "esports.streamerosai.com/points-table/free-fire");
-  assert.equal(toolLink("/tools/brackets/?x=1#y"), "esports.streamerosai.com/tools/brackets");
-  assert.equal(toolLink(), "esports.streamerosai.com");
-  assert.equal(footerLine("/points-table/free-fire/"), "Made with Esports Hub · esports.streamerosai.com/points-table/free-fire");
-  assert.equal(footerLine("/pt-br/points-table/free-fire/", "pt-BR"), "Feito com Esports Hub · esports.streamerosai.com/pt-br/points-table/free-fire");
+  assert.equal(SITE_HOST, "esport.streamerosai.com");
+  assert.equal(toolLink("/points-table/free-fire/"), "esport.streamerosai.com/points-table/free-fire");
+  assert.equal(toolLink("/tools/brackets/?x=1#y"), "esport.streamerosai.com/tools/brackets");
+  assert.equal(toolLink(), "esport.streamerosai.com");
+  assert.equal(footerLine("/points-table/free-fire/"), "Made with Esports Hub · esport.streamerosai.com/points-table/free-fire");
+  assert.equal(footerLine("/pt-br/points-table/free-fire/", "pt-BR"), "Feito com Esports Hub · esport.streamerosai.com/pt-br/points-table/free-fire");
   // Pictures made without a page still carry the site address.
-  assert.ok(shareText(table).endsWith("Made with Esports Hub · esports.streamerosai.com"));
-  assert.ok(winnersText({ title: "Winners", first: "A" }).endsWith("· esports.streamerosai.com"));
+  assert.ok(shareText(table).endsWith("Made with Esports Hub · esport.streamerosai.com"));
+  assert.ok(winnersText({ title: "Winners", first: "A" }).endsWith("· esport.streamerosai.com"));
 });
 
 test("each tool's share message ends with that tool's own address", () => {
@@ -29,7 +29,7 @@ test("each tool's share message ends with that tool's own address", () => {
   for (const path of paths) {
     const lang = path.startsWith("/pt-br/") ? "pt-BR" : "en";
     const s = resultShare(table, { path, what: "points table", format: "portrait", lang });
-    const want = `esports.streamerosai.com${path.replace(/\/$/, "")}`;
+    const want = `esport.streamerosai.com${path.replace(/\/$/, "")}`;
     assert.ok(s.footer.endsWith(want), `${path}: ${s.footer}`);
     assert.equal(s.text.split("\n").at(-1), s.footer, `${path}: the message ends with the footer`);
     assert.ok(s.text.startsWith("🏆 *Standings*"));

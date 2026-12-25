@@ -74,7 +74,7 @@ export default function EmbedWidget() {
     return undefined;
   }, [snap, view]);
 
-  const home = typeof location === "undefined" || !slug ? "https://esports.streamerosai.com/" : liveUrl(location.origin, slug);
+  const home = typeof location === "undefined" || !slug ? "https://esport.streamerosai.com/" : liveUrl(location.origin, slug);
   const footer = (
     <p className="pt-3 text-center text-sm" style={{ color: th.mute }}>
       <a href={home} target="_top" rel="noopener" className="inline-flex min-h-11 items-center underline underline-offset-4 outline-none focus-visible:ring-2" style={{ color: th.link }}>Live on Esports Hub</a>

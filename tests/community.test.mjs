@@ -82,7 +82,7 @@ test("trust wording says why there is no number yet", () => {
 test("forms: the calendar body and the rating form validation", () => {
   assert.deepEqual(toBody({ ...EMPTY_FORM, orgId: "o1", title: " Fest Cup ", city: " Pune ", startsOn: "2030-12-05", registrationUrl: " " }), { title: "Fest Cup", game: "bgmi", city: "Pune", online: false, startsOn: "2030-12-05", endsOn: "2030-12-05", registrationUrl: null, tournamentSlug: null });
   assert.equal(toBody({ ...EMPTY_FORM, startsOn: "2030-12-05" }, "cancelled").status, "cancelled");
-  const f = { link: "https://esports.streamerosai.com/pass/?t=abc", stars: "5", onTime: "4", fair: "4", communication: "3", displayName: "Riya K", review: "" };
+  const f = { link: "https://esport.streamerosai.com/pass/?t=abc", stars: "5", onTime: "4", fair: "4", communication: "3", displayName: "Riya K", review: "" };
   assert.equal(ratingProblem(f), null);
   assert.match(ratingProblem({ ...f, link: "" }), /link/);
   assert.match(ratingProblem({ ...f, fair: "" }), /all four/);

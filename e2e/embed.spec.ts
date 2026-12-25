@@ -85,16 +85,16 @@ test("not live yet and offline states are plain", async ({ page }) => {
 
 test("the loader script injects a sandboxed iframe and resizes it from our own widget only", async ({ page }) => {
   const loader = fs.readFileSync(path.join(__dirname, "..", "public", "embed.js"), "utf8");
-  await page.route("https://esports.streamerosai.com/embed.js", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: loader }));
+  await page.route("https://esport.streamerosai.com/embed.js", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: loader }));
   // The fake widget runs at our origin (the request is answered here) and reports 777 high.
-  await page.route("https://esports.streamerosai.com/embed/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: `<!doctype html><body>widget<script>parent.postMessage({type:"eh-embed-height",height:777,id:"x"},"*")</script>` }));
-  await page.setContent(`<!doctype html><body><div data-esports-hub="spring-cup" data-view="bracket" data-theme="light"></div><script async src="https://esports.streamerosai.com/embed.js"></script></body>`);
+  await page.route("https://esport.streamerosai.com/embed/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: `<!doctype html><body>widget<script>parent.postMessage({type:"eh-embed-height",height:777,id:"x"},"*")</script>` }));
+  await page.setContent(`<!doctype html><body><div data-esports-hub="spring-cup" data-view="bracket" data-theme="light"></div><script async src="https://esport.streamerosai.com/embed.js"></script></body>`);
   const frame = page.locator("div[data-esports-hub] iframe");
   await expect(frame).toHaveCount(1);
   await expect(frame).toHaveAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
   await expect(frame).toHaveAttribute("title", "Live on Esports Hub");
   await expect(frame).toHaveAttribute("loading", "lazy");
-  await expect(frame).toHaveAttribute("src", /^https:\/\/esports\.streamerosai\.com\/embed\/\?e=spring-cup&v=bracket&theme=light/);
+  await expect(frame).toHaveAttribute("src", /^https:\/\/esport\.streamerosai\.com\/embed\/\?e=spring-cup&v=bracket&theme=light/);
   await expect.poll(async () => frame.evaluate((f) => (f as HTMLIFrameElement).style.height)).toBe("777px");
 });
 
@@ -119,7 +119,7 @@ test("the panel gives the code in three steps, and offers to publish first", asy
   const script = panel.getByLabel("Option A: script (best) code");
   await expect(script).toHaveValue(/data-esports-hub="abcd1234efgh" data-view="bracket" data-theme="light"/);
   await expect(script).toHaveValue(/embed\.js/);
-  await expect(panel.getByLabel("Option B: iframe code")).toHaveValue(/<iframe src="https:\/\/esports\.streamerosai\.com\/embed\/\?e=abcd1234efgh&amp;v=bracket&amp;theme=light/);
+  await expect(panel.getByLabel("Option B: iframe code")).toHaveValue(/<iframe src="https:\/\/esport\.streamerosai\.com\/embed\/\?e=abcd1234efgh&amp;v=bracket&amp;theme=light/);
   await expect(panel.getByText("Google Sites:")).toBeVisible();
   await expect(panel.getByRole("button", { name: "Copy" })).toHaveCount(2);
 });

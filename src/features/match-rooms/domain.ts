@@ -51,7 +51,7 @@ export function toCreateBody(f: RoomForm) {
   return { label: f.label.trim(), matchId: f.matchId || null, startsAt: localToIso(f.startsAt), revealMinutesBefore: Number(f.revealMinutesBefore), roomId: f.roomId.trim(), password: f.password.trim() };
 }
 
-/** Captain links look like https://esports.streamerosai.com/report/?t=<token>. Accepts the whole link or the token alone. The token is never stored. */
+/** Captain links look like https://esport.streamerosai.com/report/?t=<token>. Accepts the whole link or the token alone. The token is never stored. */
 export function extractCaptainToken(input: string): string | null {
   const s = input.trim();
   if (!s) return null;

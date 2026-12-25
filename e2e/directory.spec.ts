@@ -6,7 +6,7 @@ import { json, openPanel, preflight, signedIn } from "./helpers";
 
 const API = "**/esports-api.yaseenyk.workers.dev";
 const future = (n: number) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
-const e = (i: number, o: Record<string, unknown> = {}) => ({ id: `ev${i}`, title: `Cup ${i}`, game: i % 2 ? "BGMI" : "Free Fire", city: "Pune", mode: "in-person", startsOn: future(5), blurb: `About cup ${i}`, regLink: `https://esports.streamerosai.com/register/?t=tok${i}`, ended: false, ...o });
+const e = (i: number, o: Record<string, unknown> = {}) => ({ id: `ev${i}`, title: `Cup ${i}`, game: i % 2 ? "BGMI" : "Free Fire", city: "Pune", mode: "in-person", startsOn: future(5), blurb: `About cup ${i}`, regLink: `https://esport.streamerosai.com/register/?t=tok${i}`, ended: false, ...o });
 
 // The legacy events list lives at /tournaments/ only while v3.directory is off; with it on (production since 25 Nov 2026) the page is the
 // static directory, covered by e2e/v3-directory.spec.ts.

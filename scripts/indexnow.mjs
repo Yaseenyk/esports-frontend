@@ -5,7 +5,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import { urlsForChanges } from "./indexnow-match.mjs";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://esports.streamerosai.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://esport.streamerosai.com";
 const HOST = new URL(SITE).host;
 const keyFile = fs.readdirSync("public").find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
 if (!keyFile) { console.log("No IndexNow key file in public/; nothing to do."); process.exit(0); }

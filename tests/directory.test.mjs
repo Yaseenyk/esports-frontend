@@ -76,10 +76,10 @@ test("mergePages never repeats an entry", () => {
 });
 
 test("safeRegLink only follows https registration pages", () => {
-  assert.ok(safeRegLink("https://esports.streamerosai.com/register/?t=abc"));
+  assert.ok(safeRegLink("https://esport.streamerosai.com/register/?t=abc"));
   assert.equal(safeRegLink("javascript:alert(1)"), "");
-  assert.equal(safeRegLink("http://esports.streamerosai.com/register/?t=a"), "");
-  assert.equal(safeRegLink("https://esports.streamerosai.com/other"), "");
-  assert.equal(safeRegLink("https://u:p@esports.streamerosai.com/register/"), "");
+  assert.equal(safeRegLink("http://esport.streamerosai.com/register/?t=a"), "");
+  assert.equal(safeRegLink("https://esport.streamerosai.com/other"), "");
+  assert.equal(safeRegLink("https://u:p@esport.streamerosai.com/register/"), "");
   assert.equal(safeRegLink(""), "");
 });

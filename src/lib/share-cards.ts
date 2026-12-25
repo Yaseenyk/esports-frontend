@@ -26,7 +26,7 @@ export const FOOTER_TEXT = "Made with Esports Hub";
 /** The site's address as people read it on a picture: no https, no www. */
 export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "").replace(/\/+$/, "");
 
-/** A tool page's address without https or the closing slash, for example "esports.streamerosai.com/points-table/free-fire". */
+/** A tool page's address without https or the closing slash, for example "esport.streamerosai.com/points-table/free-fire". */
 export function toolLink(path?: string): string {
   const p = (path ?? "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "");
   return p && p.startsWith("/") ? `${SITE_HOST}${p}` : SITE_HOST;

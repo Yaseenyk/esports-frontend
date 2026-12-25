@@ -31,7 +31,7 @@ async function shareFrom(page: Page, scope: Locator, path: string, phone: boolea
   await expect(box).toBeVisible();
   const button = box.getByRole("button", { name: o.pt ? "Compartilhar resultado" : "Share result" });
   if (o.story) await box.getByRole("button", { name: "Story (9:16)" }).click();
-  const footer = `${o.pt ? "Feito com" : "Made with"} Esports Hub · esports.streamerosai.com${path.replace(/\/$/, "")}`;
+  const footer = `${o.pt ? "Feito com" : "Made with"} Esports Hub · esport.streamerosai.com${path.replace(/\/$/, "")}`;
   let head: number[];
   if (phone) {
     await button.click();

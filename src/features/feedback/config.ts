@@ -24,7 +24,7 @@ export const isFullscreenNow = (doc: Pick<Document, "fullscreenElement"> = docum
  * chunk), so a test run never sends a request to production (which would also log a CORS error on a non-production origin). To try it elsewhere,
  * set sessionStorage `eh-feedback-probe` to `1` in that tab (the feedback e2e does this and mocks the API).
  */
-export const PROBE_HOSTS = ["esports.streamerosai.com"];
+export const PROBE_HOSTS = ["esport.streamerosai.com"];
 export const PROBE_FORCE_KEY = "eh-feedback-probe";
 export function probeAllowed(hostname: string, session?: { getItem(k: string): string | null }): boolean {
   if (PROBE_HOSTS.includes(hostname)) return true;

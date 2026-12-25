@@ -18,9 +18,9 @@ test("links render only as http(s), never javascript:, data: or with a login", (
 test("the QR can only ever hold a well-formed card link on this site", () => {
   assert.equal(toCardPath(`/p/?k=${TOKEN}`), `/p/?k=${TOKEN}`);
   for (const bad of [`https://evil.org/p/?k=${TOKEN}`, `/p/?k=${TOKEN}x`, "/p/?k=short", `/players/view/?s=ravi`, null, 1]) assert.equal(toCardPath(bad), null, String(bad));
-  assert.equal(qrValue("https://esports.streamerosai.com/", `/p/?k=${TOKEN}`), `https://esports.streamerosai.com/p/?k=${TOKEN}`);
-  assert.equal(qrValue("https://esports.streamerosai.com", "/p/?k=javascript:alert"), null);
-  assert.equal(qrValue("https://esports.streamerosai.com", null), null);
+  assert.equal(qrValue("https://esport.streamerosai.com/", `/p/?k=${TOKEN}`), `https://esport.streamerosai.com/p/?k=${TOKEN}`);
+  assert.equal(qrValue("https://esport.streamerosai.com", "/p/?k=javascript:alert"), null);
+  assert.equal(qrValue("https://esport.streamerosai.com", null), null);
 });
 
 test("own page: path follows visibility; a Link only path must be the card link", () => {

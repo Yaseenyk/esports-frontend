@@ -120,7 +120,7 @@ test("raise form validation and body", () => {
 });
 test("captain token: accepts a bare token or a whole link, refuses junk", () => {
   assert.equal(cleanToken("  abcDEF12_-xyz  ").token, "abcDEF12_-xyz");
-  assert.equal(cleanToken("https://esports.streamerosai.com/pass/?t=abcDEF12_-xyz").token, "abcDEF12_-xyz");
+  assert.equal(cleanToken("https://esport.streamerosai.com/pass/?t=abcDEF12_-xyz").token, "abcDEF12_-xyz");
   assert.ok(cleanToken("").error);
   assert.ok(cleanToken("short").error);
   assert.ok(cleanToken("has spaces and ! chars").error);

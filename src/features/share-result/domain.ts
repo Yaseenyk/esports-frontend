@@ -17,7 +17,7 @@ export const TOOL_PATHS = {
 } as const;
 
 export interface ResultShare {
-  /** The bottom line of the picture and the message: "Made with Esports Hub · esports.streamerosai.com/<path>". */
+  /** The bottom line of the picture and the message: "Made with Esports Hub · esport.streamerosai.com/<path>". */
   footer: string;
   /** The message: the result as text, ending with the footer. */
   text: string;

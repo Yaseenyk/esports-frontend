@@ -32,8 +32,8 @@ async function checkSchema(page: Page) {
   // The Person belongs to the portfolio: referenced by @id, never redeclared here with its own details.
   expect(ld.filter((n) => n["@type"] === "Person")).toHaveLength(0);
   const app = ld.find((n) => n["@type"] === "SoftwareApplication")!;
-  expect(app["@id"]).toBe(new URL(page.url()).href.split("#")[0].replace(/^http:\/\/[^/]+/, "https://esports.streamerosai.com") + "#app");
-  expect(app.publisher).toEqual({ "@id": "https://esports.streamerosai.com/#org" });
+  expect(app["@id"]).toBe(new URL(page.url()).href.split("#")[0].replace(/^http:\/\/[^/]+/, "https://esport.streamerosai.com") + "#app");
+  expect(app.publisher).toEqual({ "@id": "https://esport.streamerosai.com/#org" });
   expect(app.author).toEqual({ "@id": PERSON_ID });
   expect(app.creator).toEqual({ "@id": PERSON_ID });
   expect(app.offers).toMatchObject({ price: "0", priceCurrency: "INR" });

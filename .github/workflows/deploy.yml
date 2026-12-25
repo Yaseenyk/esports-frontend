@@ -43,7 +43,7 @@ jobs:
       - name: Build (static export)
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://esports.streamerosai.com
+          NEXT_PUBLIC_SITE_URL: https://esport.streamerosai.com
           NEXT_PUBLIC_API_URL: https://esports-api.yaseenyk.workers.dev
           # The OBS overlay kit stays off until the owner sets the repository variable NEXT_PUBLIC_OVERLAY_KIT to 1 (planned for February 2027).
           NEXT_PUBLIC_OVERLAY_KIT: ${{ vars.NEXT_PUBLIC_OVERLAY_KIT }}

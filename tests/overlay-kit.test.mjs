@@ -122,8 +122,8 @@ test("settings: every value is checked, defaults are left out of the link, and b
 test("the OBS link: settings and snapshot round-trip after the #, with no query string", () => {
   const settings = { ...DEFAULT_SETTINGS, view: "cards", theme: "stadium", safe: 7.5, area: "bottom", team: "Bravo", src: "free-fire" };
   const players = { v: 1, at: 5, players: [{ name: "Ana", team: "Bravo", kills: 9 }] };
-  const url = kitUrl("https://esports.streamerosai.com/", settings, { feed: brFeed(), players });
-  assert.match(url, /^https:\/\/esports\.streamerosai\.com\/overlay-kit\/live\/#v=cards&/);
+  const url = kitUrl("https://esport.streamerosai.com/", settings, { feed: brFeed(), players });
+  assert.match(url, /^https:\/\/esport\.streamerosai\.com\/overlay-kit\/live\/#v=cards&/);
   assert.ok(!url.includes("?"), "nothing in a query string");
   const back = decodeSettings(new URL(url).hash);
   assert.deepEqual(back.settings, settings);

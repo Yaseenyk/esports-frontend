@@ -76,9 +76,9 @@ test("story card: verified tiles only from real counts; self-logged only from th
 });
 
 test("story card QR: the card link or the public page, nothing else", () => {
-  assert.equal(storyQr("https://esports.streamerosai.com/", `/p/?k=${TOKEN}`, "ravi"), `https://esports.streamerosai.com/p/?k=${TOKEN}`);
-  assert.equal(storyQr("https://esports.streamerosai.com", null, "ravi-op"), "https://esports.streamerosai.com/players/view/?s=ravi-op");
-  for (const [c, s] of [["https://evil.org/p/?k=x", null], [null, "Ravi/../x"], [null, null]]) assert.equal(storyQr("https://esports.streamerosai.com", c, s), null);
+  assert.equal(storyQr("https://esport.streamerosai.com/", `/p/?k=${TOKEN}`, "ravi"), `https://esport.streamerosai.com/p/?k=${TOKEN}`);
+  assert.equal(storyQr("https://esport.streamerosai.com", null, "ravi-op"), "https://esport.streamerosai.com/players/view/?s=ravi-op");
+  for (const [c, s] of [["https://evil.org/p/?k=x", null], [null, "Ravi/../x"], [null, null]]) assert.equal(storyQr("https://esport.streamerosai.com", c, s), null);
 });
 
 test("story card layout: everything stays inside the safe zone (250 px clear top and bottom on a story)", () => {

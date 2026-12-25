@@ -38,7 +38,7 @@ export function OrganiserRoomsScreen() {
       {res.phase === "error" && <ErrorState message={explainFailure(res.failure)} onRetry={res.reload} />}
       {res.phase === "ready" && (
         <>
-          <p className="text-sm text-zinc-300">Tell captains to open <Link href="/app/rooms/" className={link}>My match rooms</Link> (esports.streamerosai.com/app/rooms/) and add their team once with its captain link. A team must be approved before its captain can see anything.</p>
+          <p className="text-sm text-zinc-300">Tell captains to open <Link href="/app/rooms/" className={link}>My match rooms</Link> (esport.streamerosai.com/app/rooms/) and add their team once with its captain link. A team must be approved before its captain can see anything.</p>
           {res.data.canEdit ? <AddRoom v={v} /> : <p role="note" className={box}>You have view-only access to this event. You can see the rooms, not change them.</p>}
           <Status msg={v.msg} />
           <section aria-labelledby="rooms-h" className={`${section} space-y-4`}>

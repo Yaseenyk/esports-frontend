@@ -21,10 +21,10 @@ test("the owner matches the portfolio's sitewide entity, and this site never red
   assert.equal(OWNER.linkedin, "https://www.linkedin.com/in/yaseen-yk");
   assert.equal(OWNER.github, "https://github.com/Yaseenyk");
   assert.deepEqual(personRef(), { "@type": "Person", "@id": PERSON_ID, name: "Yaseen Khatib", url: "https://yk.streamerosai.com/" });
-  const app = softwareAppJsonLd({ url: "https://esports.streamerosai.com/tools/brackets/", name: "x", description: "y", inLanguage: "en-IN" });
-  assert.equal(app["@id"], "https://esports.streamerosai.com/tools/brackets/#app");
+  const app = softwareAppJsonLd({ url: "https://esport.streamerosai.com/tools/brackets/", name: "x", description: "y", inLanguage: "en-IN" });
+  assert.equal(app["@id"], "https://esport.streamerosai.com/tools/brackets/#app");
   assert.deepEqual(app.author, { "@id": PERSON_ID });
-  assert.deepEqual(app.publisher, { "@id": "https://esports.streamerosai.com/#org" });
+  assert.deepEqual(app.publisher, { "@id": "https://esport.streamerosai.com/#org" });
   for (const k of ["aggregateRating", "review"]) assert.ok(!(k in app));
   const org = organizationJsonLd();
   assert.ok(org.sameAs.length > 0 && org.sameAs.every((u) => u.startsWith("https://github.com/Yaseenyk/")), "only profiles the owner controls");

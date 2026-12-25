@@ -188,7 +188,7 @@ test("create, edit, publish: the happy path through the state machine", async ({
   await expect(page.getByText("Locked: this page has been published")).toBeVisible();
 
   // share block with a copy button
-  const url = "https://esports.streamerosai.com/tournaments/spring-showdown/";
+  const url = "https://esport.streamerosai.com/tournaments/spring-showdown/";
   await expect(page.getByRole("heading", { name: "Share" })).toBeVisible();
   await expect(page.getByText(url)).toBeVisible();
   await page.getByRole("button", { name: "Copy link" }).click();

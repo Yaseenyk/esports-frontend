@@ -3,7 +3,7 @@
  * and how the height message from the widget is checked. public/embed.js is a minimal hand-written equivalent of the URL and
  * message rules here; tests/embed.test.mjs runs both and checks they agree. No browser or network code.
  */
-export const EMBED_ORIGIN = "https://esports.streamerosai.com";
+export const EMBED_ORIGIN = "https://esport.streamerosai.com";
 export const EMBED_VIEWS = ["standings", "bracket", "schedule", "matches"] as const;
 export type EmbedView = (typeof EMBED_VIEWS)[number];
 export const EMBED_THEMES = ["dark", "light"] as const;

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OUT = path.resolve("out");
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://esports.streamerosai.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://esport.streamerosai.com";
 const problems = [];
 const bad = (page, msg) => problems.push(`${page}: ${msg}`);
 

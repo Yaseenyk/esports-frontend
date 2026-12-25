@@ -29,7 +29,7 @@ test("the team name generator no longer targets Free Fire guild names (the guild
 
 test("llms.txt lists every tool once, the player tools in their own group, the Portuguese pages and the comparison", () => {
   const txt = llmsTxt(new Date("2026-11-25T00:00:00Z"));
-  for (const t of TOOLS) assert.equal(txt.split(`(https://esports.streamerosai.com${t.href})`).length - 1, 1, t.href);
+  for (const t of TOOLS) assert.equal(txt.split(`(https://esport.streamerosai.com${t.href})`).length - 1, 1, t.href);
   const players = txt.slice(txt.indexOf("## Free tools for players"), txt.indexOf("## Points tables"));
   assert.ok(playerTools().length >= 3);
   for (const t of playerTools()) assert.ok(players.includes(t.href), t.href);
@@ -56,7 +56,7 @@ test("llms-full.txt carries the text of every tool page and live guide", () => {
 
 test("Organization: one helper, real sameAs only, emitted by both the English and the Portuguese layout", () => {
   const org = organizationJsonLd();
-  assert.equal(org["@id"], "https://esports.streamerosai.com/#org");
+  assert.equal(org["@id"], "https://esport.streamerosai.com/#org");
   assert.deepEqual(org.sameAs, ["https://github.com/Yaseenyk/esports-frontend"]);
   for (const f of ["src/app/(site)/layout.tsx", "src/app/(pt)/layout.tsx"]) assert.match(read(f), /organizationJsonLd\(\)/, f);
 });

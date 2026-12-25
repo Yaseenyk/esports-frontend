@@ -111,7 +111,7 @@ test.describe("flags on", () => {
     await page.goto("/app/rooms/");
     await expect(page.getByRole("heading", { name: "My match rooms" })).toBeVisible();
     const token = "abcdefghijklmnopqrstuvwx_-12";
-    await page.getByLabel("Your team's captain link").fill(`https://esports.streamerosai.com/report/?t=${token}`);
+    await page.getByLabel("Your team's captain link").fill(`https://esport.streamerosai.com/report/?t=${token}`);
     await page.getByRole("button", { name: "Add team" }).click();
     await expect(page.getByText("You are now the captain of Alpha Wolves", { exact: false })).toBeVisible();
     expect(claims).toEqual([{ token }]);
@@ -157,7 +157,7 @@ test.describe("flags on", () => {
     const text = page.getByLabel("Edit before sharing");
     await expect(text).toHaveValue(/Delta Owls won Match 2 with 12 kills\./);
     await expect(text).toHaveValue(/Gamma Squad climbed to 2nd \(from 3rd\)\./);
-    await expect(text).toHaveValue(/esports\.streamerosai\.com\/tournaments\/gokte-cup$/);
+    await expect(text).toHaveValue(/esport\.streamerosai\.com\/tournaments\/gokte-cup$/);
     await page.getByLabel("Match", { exact: true }).selectOption({ label: "Match 1" });
     await expect(text).toHaveValue(/Alpha Wolves won Match 1 with 5 kills\./);
     await text.fill("Alpha Wolves won Match 1. GG everyone!");

@@ -21,7 +21,7 @@ test("the container id is the one the owner supplied", () => assert.equal(GTM_ID
  * Runs the head loader the way a browser would. Nothing is added when it first runs: the tags wait for a first interaction or a 4 s timer.
  * The returned object lets a test play those moments: interact() is a scroll, tap or key press, wait() is the 4 s after the page loaded.
  */
-function runBoot(path, nav = {}, host = "esports.streamerosai.com") {
+function runBoot(path, nav = {}, host = "esport.streamerosai.com") {
   const added = [];
   const handlers = {};
   const timers = [];
@@ -97,10 +97,10 @@ test("the head loader and gtmAllowed agree on every path", () => {
 });
 
 test("the head loader never runs on localhost, previews or any other host", () => {
-  for (const h of ["localhost", "127.0.0.1", "esports-frontend.pages.dev", "yaseenyk.github.io", "esports.streamerosai.com.evil.example", "streamerosai.com"]) { const r = runBoot("/", {}, h); r.interact(); r.wait(); assert.equal(r.added.length, 0, h); }
+  for (const h of ["localhost", "127.0.0.1", "esports-frontend.pages.dev", "yaseenyk.github.io", "esport.streamerosai.com.evil.example", "streamerosai.com"]) { const r = runBoot("/", {}, h); r.interact(); r.wait(); assert.equal(r.added.length, 0, h); }
 });
 
 test("analytics tags run only on the real website (local runs and tests must not count as visitors)", () => {
-  assert.equal(tagHostAllowed("esports.streamerosai.com"), true);
-  for (const h of ["localhost", "127.0.0.1", "0.0.0.0", "192.168.1.5", "preview.example.com", "esports.streamerosai.com.evil.test", ""]) assert.equal(tagHostAllowed(h), false, h);
+  assert.equal(tagHostAllowed("esport.streamerosai.com"), true);
+  for (const h of ["localhost", "127.0.0.1", "0.0.0.0", "192.168.1.5", "preview.example.com", "esport.streamerosai.com.evil.test", ""]) assert.equal(tagHostAllowed(h), false, h);
 });

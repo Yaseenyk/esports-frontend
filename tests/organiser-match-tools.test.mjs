@@ -55,7 +55,7 @@ test("battle royale recap: winner, top kills, 2nd place, new leader and a climbe
     "Delta Owls took the lead on 26 points after 2 matches.",
     "Gamma Squad climbed to 2nd (from 3rd).",
   ]);
-  assert.equal(r.footer, "Made with Esports Hub · esports.streamerosai.com/tournaments/gokte-cup");
+  assert.equal(r.footer, "Made with Esports Hub · esport.streamerosai.com/tournaments/gokte-cup");
   assert.ok(r.text.startsWith("Gokte Cup: Match 2 recap\n\nDelta Owls won Match 2"));
   assert.ok(r.text.endsWith(r.footer));
   assert.equal(r.payload.v, "table");
@@ -84,7 +84,7 @@ test("without the organiser's points rules there are no points or standings, and
 test("a corrected result says so, an unknown match gives no recap, and no public page means the home page link", () => {
   const r = brRecap({ ...FACTS, publicPath: null, battleRoyale: [br(1, "A", 1, 3, true)] }, 1);
   assert.ok(r.lines.includes("Some results in this match were corrected after a dispute."));
-  assert.equal(r.footer, "Made with Esports Hub · esports.streamerosai.com");
+  assert.equal(r.footer, "Made with Esports Hub · esport.streamerosai.com");
   assert.equal(brRecap(FACTS, 99), null);
   assert.equal(h2hRecap(FACTS, "nope"), null);
 });
@@ -232,8 +232,8 @@ test("the screenshot is never uploaded: the save body carries only confirmed row
 // ------------------------------------------------------------------ rooms
 test("captain links: the whole link or the token alone; anything else is refused", () => {
   const tok = "abcdefghijklmnopqrstuvwx_-12";
-  assert.equal(extractCaptainToken(`https://esports.streamerosai.com/report/?t=${tok}`), tok);
-  assert.equal(extractCaptainToken(`https://esports.streamerosai.com/ready/#t=${tok}`), tok);
+  assert.equal(extractCaptainToken(`https://esport.streamerosai.com/report/?t=${tok}`), tok);
+  assert.equal(extractCaptainToken(`https://esport.streamerosai.com/ready/#t=${tok}`), tok);
   assert.equal(extractCaptainToken(`  ${tok}  `), tok);
   assert.equal(extractCaptainToken("short"), null);
   assert.equal(extractCaptainToken("https://example.com/?x=1"), null);

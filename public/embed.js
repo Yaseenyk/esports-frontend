@@ -1,7 +1,7 @@
 /* Esports Hub embed loader. Finds <div data-esports-hub="slug" data-view="standings|bracket|schedule|matches" data-theme="dark|light" data-team="">
    and puts a live widget in it. Reads nothing from your page; only a height number is received from the widget. */
 (function (w, d) {
-  var O = "https://esports.streamerosai.com", F = [], n = 0;
+  var O = "https://esport.streamerosai.com", F = [], n = 0;
   function mk(e) {
     var s = e.getAttribute("data-esports-hub") || "", v = e.getAttribute("data-view"), t = e.getAttribute("data-theme"),
       m = (e.getAttribute("data-team") || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 60), i;

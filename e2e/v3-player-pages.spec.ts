@@ -25,7 +25,7 @@ test("only the passing profile is built; the failing one has no page", () => {
 test("the static HTML holds the full text, a canonical, ProfilePage and BreadcrumbList, and no private data", () => {
   const h = html();
   for (const t of ["Fixture Player", "Fixture bio written only", "FixtureOP", "IGL", "Fixture Wolves", "Fixture LAN finalist", "Verified", "Fixture Cup Number 1"]) expect(h, t).toContain(t);
-  expect(h).toMatch(/<link rel="canonical" href="https:\/\/esports\.streamerosai\.com\/players\/fixture-player-pass\/"/);
+  expect(h).toMatch(/<link rel="canonical" href="https:\/\/esport\.streamerosai\.com\/players\/fixture-player-pass\/"/);
   expect(h).toMatch(/<meta name="robots" content="index, follow"/);
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   expect(ld.find((d) => d["@type"] === "ProfilePage")?.mainEntity).toMatchObject({ "@type": "Person", name: "Fixture Player" });

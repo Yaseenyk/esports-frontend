@@ -19,7 +19,7 @@ const ALLOWED_HOSTS = [
   "pulse.yaseenyk.workers.dev", // owner-approved first-party visit counter (no cookies); off on identity-document, app and sign-in paths via data-exclude
   "cdn.jsdelivr.net",     // runtime-only model/library loads; never in HTML today
 ];
-const OWN_HOSTS = ["esports.streamerosai.com", "esports-api.yaseenyk.workers.dev"];
+const OWN_HOSTS = ["esport.streamerosai.com", "esports-api.yaseenyk.workers.dev"];
 const PAYMENT = /https?:\/\/[a-z0-9.-]*(razorpay|stripe|paytm|payu|phonepe|cashfree|paypal|braintree|instamojo|billdesk|ccavenue|juspay|adyen|checkout\.com)[a-z0-9.-]*/gi;
 
 function walk(dir, out = []) {

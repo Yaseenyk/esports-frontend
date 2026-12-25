@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 export const GOOGLE_CLIENT_ID = "799281032291-pc0pqmu29g0c4d5fddrmrqi0nrt3kff7.apps.googleusercontent.com";
 
 /** The origins registered for the OAuth client in Google Cloud. */
-const GOOGLE_ORIGINS = ["https://esports.streamerosai.com", "http://localhost:3000"];
+const GOOGLE_ORIGINS = ["https://esport.streamerosai.com", "http://localhost:3000"];
 
 interface Gsi { accounts: { id: { initialize(o: { client_id: string; callback: (r: { credential?: string }) => void; use_fedcm_for_prompt?: boolean }): void; renderButton(el: HTMLElement, o: Record<string, unknown>): void } } }
 declare global { interface Window { google?: Gsi } }

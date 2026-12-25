@@ -172,7 +172,7 @@ test("crosshair: preview shapes, favourites and share links", () => {
   assert.deepEqual(X.parseFavourites('[{"name":"a","code":"0;P;c;1"},{"name":"b","code":"bad"},5]'), [{ name: "a", code: "0;P;c;1" }]);
   const f = X.addFavourite(X.addFavourite([], "One", "0;P;c;1"), "  ", "0;P;c;1");
   assert.deepEqual(f, [{ name: "My crosshair", code: "0;P;c;1" }]);
-  assert.equal(X.shareLink("https://esports.streamerosai.com", "0;P;c;1"), "https://esports.streamerosai.com/tools/valorant-crosshair/?c=0%3BP%3Bc%3B1");
+  assert.equal(X.shareLink("https://esport.streamerosai.com", "0;P;c;1"), "https://esport.streamerosai.com/tools/valorant-crosshair/?c=0%3BP%3Bc%3B1");
 });
 
 // ------------------------------------------------------------------ registration

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { pagePath, urlsForChanges } from "../scripts/indexnow-match.mjs";
 
-const S = "https://esports.streamerosai.com";
+const S = "https://esport.streamerosai.com";
 const all = ["/", "/tools/", "/tools/team-name-generator/", "/tools/free-fire-guild-name/", "/tools/sensitivity-converter/", "/pt-br/points-table/free-fire/", "/pt-br/guides/free-fire-team-names-ideas/", "/points-table/bgmi/", "/guides/points-table/", "/about/"].map((p) => S + p);
 
 test("page files in any route group map to their address; dynamic routes do not", () => {

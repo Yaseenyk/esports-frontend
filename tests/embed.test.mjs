@@ -59,10 +59,10 @@ test("message validation: our origin, our type, a finite number", () => {
 
 test("snippets are valid, escaped and use the right address", () => {
   const f = iframeSnippet({ slug: "spring-cup", view: "bracket", theme: "light", team: 'A"<b>' });
-  assert.match(f, /^<iframe src="https:\/\/esports\.streamerosai\.com\/embed\/\?e=spring-cup&amp;v=bracket&amp;theme=light&amp;team=/);
+  assert.match(f, /^<iframe src="https:\/\/esport\.streamerosai\.com\/embed\/\?e=spring-cup&amp;v=bracket&amp;theme=light&amp;team=/);
   assert.ok(!f.includes("<b>") && f.includes('sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"') && f.includes('loading="lazy"') && f.includes("title="));
   const s = scriptSnippet({ slug: "spring-cup", view: "schedule", theme: "dark", team: 'A"<b>' });
-  assert.ok(s.includes('data-esports-hub="spring-cup"') && s.includes('data-view="schedule"') && s.includes('data-team="A&quot;&lt;b&gt;"') && s.includes('src="https://esports.streamerosai.com/embed.js"'));
+  assert.ok(s.includes('data-esports-hub="spring-cup"') && s.includes('data-view="schedule"') && s.includes('data-team="A&quot;&lt;b&gt;"') && s.includes('src="https://esport.streamerosai.com/embed.js"'));
   assert.equal(iframeSnippet({ slug: "x" }), "");
   assert.equal(scriptSnippet({ slug: "x" }), "");
 });

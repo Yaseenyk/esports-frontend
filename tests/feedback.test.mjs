@@ -16,7 +16,7 @@ import { createClient } from "../src/lib/api/client.ts";
 test("cleanPath keeps the path only: no query, no hash, no host", () => {
   assert.equal(cleanPath("/join/?t=SECRET"), "/join/");
   assert.equal(cleanPath("/pass/?t=abc#frag"), "/pass/");
-  assert.equal(cleanPath("https://esports.streamerosai.com/register/?t=TOKEN&x=1#h"), "/register/");
+  assert.equal(cleanPath("https://esport.streamerosai.com/register/?t=TOKEN&x=1#h"), "/register/");
   assert.equal(cleanPath("tools/brackets"), "/tools/brackets");
   assert.equal(cleanPath("//tools///x/"), "/tools/x/");
   assert.equal(cleanPath(""), "/");
@@ -28,8 +28,8 @@ test("cleanPath keeps the path only: no query, no hash, no host", () => {
 test("validatePathInput accepts only a path on this site", () => {
   assert.equal(validatePathInput("/tools/brackets/"), true);
   assert.equal(validatePathInput("//evil.com/x"), false);
-  assert.equal(validatePathInput("https://evil.com/x", "https://esports.streamerosai.com"), false);
-  assert.equal(validatePathInput("https://esports.streamerosai.com/x", "https://esports.streamerosai.com"), true);
+  assert.equal(validatePathInput("https://evil.com/x", "https://esport.streamerosai.com"), false);
+  assert.equal(validatePathInput("https://esport.streamerosai.com/x", "https://esport.streamerosai.com"), true);
   assert.equal(validatePathInput("javascript:alert(1)"), false);
   assert.equal(validatePathInput("tools"), false);
   assert.equal(validatePathInput(""), false);
@@ -129,7 +129,7 @@ test("the error buffer keeps the last 5, skips empties and repeats", () => {
 });
 
 // ---------- the conversation ----------
-const run = (s, ...actions) => actions.reduce((st, a) => reduce(st, a, "https://esports.streamerosai.com"), s);
+const run = (s, ...actions) => actions.reduce((st, a) => reduce(st, a, "https://esport.streamerosai.com"), s);
 const text = (n) => "x".repeat(n);
 
 test("conversation: every step in order, with the page auto-detected", () => {
@@ -153,7 +153,7 @@ test("conversation: validation limits on message, path, contact, shots", () => {
   assert.equal(stepErrors(at("message", { message: text(2000) })).message, undefined);
   assert.ok(stepErrors(at("message", { message: text(2001) })).message);
   assert.ok(stepErrors(at("message", { message: "   " + text(5) + "   " })).message, "spaces do not count");
-  assert.ok(stepErrors(at("page", { path: "https://evil.example/x" }), "https://esports.streamerosai.com").path);
+  assert.ok(stepErrors(at("page", { path: "https://evil.example/x" }), "https://esport.streamerosai.com").path);
   assert.equal(stepErrors(at("page", { path: "/ok/" })).path, undefined);
   assert.ok(stepErrors(at("contact", { contact: text(121) })).contact);
   assert.ok(stepErrors(at("shots", { shots: [{ id: "a", name: "a", status: "working" }] })).shots);
@@ -322,7 +322,7 @@ test("api client: anonymous calls send no bearer token and never sign anyone out
 
 test("the widget talks to the API only on the real host (or with the explicit tab switch)", () => {
   const ss = (v) => ({ getItem: () => v });
-  assert.equal(probeAllowed("esports.streamerosai.com"), true);
+  assert.equal(probeAllowed("esport.streamerosai.com"), true);
   assert.equal(probeAllowed("localhost", ss(null)), false);
   assert.equal(probeAllowed("localhost"), false);
   assert.equal(probeAllowed("someone.github.io", ss("0")), false);

@@ -5,7 +5,7 @@ export const GTM_ID = "GTM-MD3J4FKT";
 export const CLARITY_ID = "zc6l88ze13";
 
 /** The tags load only on the real website. Local runs, previews and automated tests must never send hits to the owner's analytics (a test run once added 2,800 fake page views). */
-export const TAG_HOSTS = ["esports.streamerosai.com"];
+export const TAG_HOSTS = ["esport.streamerosai.com"];
 
 /** Public marketing pages only. Everything else (the app, sign-in, live/score/report/ready/run/overlay/embed/display, passes, unsubscribe, join, register, teams, leagues) is excluded because those addresses can hold private links or belong to signed-in people. */
 const ALLOWED = ["/", "/tools", "/guides", "/compare", "/about", "/contact", "/privacy", "/terms", "/points-table"];

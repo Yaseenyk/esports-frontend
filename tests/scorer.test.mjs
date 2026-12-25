@@ -159,7 +159,7 @@ test("battle royale form follows the chosen match number", () => {
 });
 
 test("sharing: the link, the WhatsApp text and the state of a link in plain words", () => {
-  assert.equal(scoreUrl("https://esports.streamerosai.com/", "abc_-"), "https://esports.streamerosai.com/score/?t=abc_-");
+  assert.equal(scoreUrl("https://esport.streamerosai.com/", "abc_-"), "https://esport.streamerosai.com/score/?t=abc_-");
   const t = whatsappText("Lobby A referee", "Spring Cup", "https://x/score/?t=1", 12);
   assert.match(t, /Lobby A referee at Spring Cup/);
   assert.match(t, /12 hours/);
